@@ -42,7 +42,7 @@ The original apps have buttons and links to Discord and social networks in many 
 | [PhotoCraft](apps/photocraft/README.md) | Image editing | [0.22.0](https://github.com/Labtoso/Artcraft/releases/tag/photocraft-v0.22.0) | [Original](https://github.com/storytold/photocraft) |
 | [SoundCraft](apps/soundcraft/README.md) | Digital audio workstation | [0.19.0](https://github.com/Labtoso/Artcraft/releases/tag/soundcraft-v0.19.0) | [Original](https://github.com/storytold/soundcraft) |
 | [TextureCraft](apps/texturecraft/README.md) | 3D texture painting | [0.5.0](https://github.com/Labtoso/Artcraft/releases/tag/texturecraft-v0.5.0) | [Original](https://github.com/storytold/texturecraft) |
-| [VectorCraft](apps/vectorcraft/README.md) | Vector illustration | [0.23.0](https://github.com/Labtoso/Artcraft/releases/tag/vectorcraft-v0.23.0) | [Original](https://github.com/storytold/vectorcraft) |
+| [VectorCraft](apps/vectorcraft/README.md) | Vector illustration | [0.25.1](https://github.com/Labtoso/Artcraft/releases/tag/vectorcraft-v0.25.1) | [Original](https://github.com/storytold/vectorcraft) |
 | [WordCraft](apps/wordcraft/README.md) | Word processing | [0.17.0](https://github.com/Labtoso/Artcraft/releases/tag/wordcraft-v0.17.0) | [Original](https://github.com/storytold/wordcraft) |
 <!-- apps:end -->
 
