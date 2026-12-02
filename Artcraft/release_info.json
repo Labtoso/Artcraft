@@ -825,11 +825,11 @@
    },
    "vectorcraft": {
     "repo": "Labtoso/Artcraft",
-    "app_last_fetched": "2026-12-01T17:51:44Z",
+    "app_last_fetched": "2026-12-02T21:42:26Z",
     "latest_release": {
      "tag": "v0.25.1",
      "name": "VectorCraft 0.25.1",
-     "published_at": "2026-12-01T17:51:44Z",
+     "published_at": "2026-12-02T21:42:26Z",
      "html_url": "https://github.com/Labtoso/Artcraft/releases/tag/vectorcraft-v0.25.1",
      "prerelease": false,
      "notes_markdown": "## Added\n- VectorCraft 0.25.1, built from the original release [v0.25.1](https://github.com/storytold/vectorcraft/releases/tag/v0.25.1) without community links (Discord, social networks).\n\n## Fixed\n- Everything the original v0.25.1 fixed, see its release notes below.\n\n## Install\n- Easiest: install the **ArtCraft Launcher** from the [suite release](https://github.com/Labtoso/Artcraft/releases/tag/suite); it installs and updates every app.\n- Or download the file for your system below: `windows-x64.msi` (installer) or `windows-x64.zip` (portable) for Windows, `.AppImage`, `.deb`, `.rpm` or `.tar.gz` for Linux, `macos-universal.dmg` for macOS (Apple silicon and Intel). Checksums are in `SHA256SUMS`.\n- macOS: the apps are not notarized by Apple. After the first start, open *System Settings → Privacy & Security* and click *Open Anyway* (or run `xattr -dr com.apple.quarantine /Applications/<App>.app`).\n\n---\n\n### Original release notes\n\n## What changed in 0.25.1\n\n- Restored Save, Save As, Save a Copy, and Save as Template. Both File > Save As and Ctrl+Shift+S let you save an edited drawing under a new name while preserving the original.\n- Fixed Hand-tool dragging and made the font picker easier to use on selected text.\n- Improved window restoration, toolbar icon sizing, and drawing cursor visibility. The Pen cursor is clearer on Wayland.\n- Fixed Zoom-tool navigation and unwanted canvas movement during freehand drawing. Shorter panels now scroll so controls such as Done stay reachable.\n- Kept artwork visible behind live effect controls and corrected print media and placement fields to use document units. On Windows, listing printer queues avoids waiting on offline drivers.\n\n[Full changelog](https://github.com/storytold/vectorcraft/compare/v0.25.0...v0.25.1)\n",
@@ -838,43 +838,43 @@
        "name": "vectorcraft-0.25.1-linux-x86_64.AppImage",
        "size_bytes": 212326904,
        "download_url": "https://github.com/Labtoso/Artcraft/releases/download/v0.25.1/vectorcraft-0.25.1-linux-x86_64.AppImage",
-       "sha256": "5fbd72396f2236d1d393d970a6fbfea8603624de17c2891cd530279e91d4b642"
+       "sha256": "3a6c90e036c92cff0f1c2ea2fa0173c0dca2e0b26ee1e1c4aebe356ef073eee2"
       },
       {
        "name": "vectorcraft-0.25.1-linux-x86_64.AppImage.zsync",
        "size_bytes": 363118,
        "download_url": "https://github.com/Labtoso/Artcraft/releases/download/v0.25.1/vectorcraft-0.25.1-linux-x86_64.AppImage.zsync",
-       "sha256": "207cb4328f54db5eefd42ab158d8d5607c90fd18f9bfdc660f3eba986c899e58"
+       "sha256": "3d6089444947b0b3e4a2ed12d084d31fea7f8c0ad1da37a9ea293844b8b4167b"
       },
       {
        "name": "vectorcraft-0.25.1-linux-x86_64.deb",
-       "size_bytes": 230401848,
+       "size_bytes": 230401874,
        "download_url": "https://github.com/Labtoso/Artcraft/releases/download/v0.25.1/vectorcraft-0.25.1-linux-x86_64.deb",
-       "sha256": "0e5a9a89b3d4e951b4249495a0258658445cabb73bd19ace91c5700d422355fa"
+       "sha256": "c2a793c4a13bde235545a31ac3905c2ccee37e7b706c32b24bb4d6a82998c467"
       },
       {
        "name": "vectorcraft-0.25.1-linux-x86_64.rpm",
-       "size_bytes": 236866952,
+       "size_bytes": 236866955,
        "download_url": "https://github.com/Labtoso/Artcraft/releases/download/v0.25.1/vectorcraft-0.25.1-linux-x86_64.rpm",
-       "sha256": "a1a01f57f1a8eefd99f27f66655f2ffa84e7736a00668fd88b5b97326f2601ef"
+       "sha256": "f345e6a4c0ff0064c3bb4a211aae0c52c1bb3af7cc3dec65019351d0a558ac30"
       },
       {
        "name": "vectorcraft-0.25.1-linux-x86_64.tar.gz",
-       "size_bytes": 228144043,
+       "size_bytes": 228144410,
        "download_url": "https://github.com/Labtoso/Artcraft/releases/download/v0.25.1/vectorcraft-0.25.1-linux-x86_64.tar.gz",
-       "sha256": "de29374aa907dd3c882dea674b52e938d01cd357ca68e62c7107a0e3aa9894c0"
+       "sha256": "be959ae064f664fd61af8cecbb96c3dfa9a190af0ca6d1fe0c628dab19bbdd0b"
       },
       {
        "name": "vectorcraft-0.25.1-windows-x64-portable.zip",
-       "size_bytes": 240212255,
+       "size_bytes": 240212252,
        "download_url": "https://github.com/Labtoso/Artcraft/releases/download/v0.25.1/vectorcraft-0.25.1-windows-x64-portable.zip",
-       "sha256": "c2bc4dbb71fb9a5a7b07fe106ab314e277289cff0f412129e505cd9584d4aee0"
+       "sha256": "dcbc0f069befbf181502bee8fe055451fc2499e46d83ce4f78be3814d8dedf62"
       },
       {
        "name": "vectorcraft-0.25.1-windows-x64.msi",
-       "size_bytes": 184619008,
+       "size_bytes": 184610816,
        "download_url": "https://github.com/Labtoso/Artcraft/releases/download/v0.25.1/vectorcraft-0.25.1-windows-x64.msi",
-       "sha256": "1d97165147680bc500d220fb93b11800c8113184e89b94f4329a3242424648f5"
+       "sha256": "9beb9096ceb402157acaac4f4dc49d288c92ac8cff13cebf811525d913718278"
       }
      ]
     }
