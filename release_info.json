@@ -825,11 +825,11 @@
    },
    "vectorcraft": {
     "repo": "Labtoso/Artcraft",
-    "app_last_fetched": "2026-12-04T14:15:01Z",
+    "app_last_fetched": "2026-12-04T16:56:12Z",
     "latest_release": {
      "tag": "v0.25.2",
      "name": "VectorCraft 0.25.2",
-     "published_at": "2026-12-04T14:15:01Z",
+     "published_at": "2026-12-04T16:56:12Z",
      "html_url": "https://github.com/Labtoso/Artcraft/releases/tag/vectorcraft-v0.25.2",
      "prerelease": false,
      "notes_markdown": "## Added\n- VectorCraft 0.25.2, built from the original release [v0.25.2](https://github.com/storytold/vectorcraft/releases/tag/v0.25.2) without community links (Discord, social networks).\n\n## Fixed\n- Everything the original v0.25.2 fixed, see its release notes below.\n\n## Install\n- Easiest: install the **ArtCraft Launcher** from the [suite release](https://github.com/Labtoso/Artcraft/releases/tag/suite); it installs and updates every app.\n- Or download the file for your system below: `windows-x64.msi` (installer) or `windows-x64.zip` (portable) for Windows, `.AppImage`, `.deb`, `.rpm` or `.tar.gz` for Linux, `macos-universal.dmg` for macOS (Apple silicon and Intel). Checksums are in `SHA256SUMS`.\n- macOS: the apps are not notarized by Apple. After the first start, open *System Settings → Privacy & Security* and click *Open Anyway* (or run `xattr -dr com.apple.quarantine /Applications/<App>.app`).\n\n---\n\n### Original release notes\n\n## What changed in 0.25.2\n\n- Wheel and Ctrl+wheel zoom stay anchored under the pointer instead of the center of the canvas, horizontal Ctrl+wheel works, and Ctrl+0 fits the active artboard. With Zoom with Scroll Wheel and Animated Zoom enabled, wheel zoom is eased.\n- Fixed flickering progress during Open and Save, document panel scrolling, floating panels and Tools windows, and panel docking on native Wayland. The Tools palette comes back after Home.\n- Fixed Pen nib transparency, cursor scaling, Space staying held after a canvas closes, and miter spikes on sharp corners. Thin curves are smoother, whole-path selection handles are back, moving paths and images is faster, and the wheel edits values in Transform when you hover over them.\n- Shape Builder, Divide and Live Paint report when artwork is too complex before changing anything, instead of stalling.\n- PDF and AI files: fixed joined meshes, large embedded editing data, story text variable bindings, Crop Box and trim box handling, and dashed strokes in AI export. Very large images export more reliably, and PDF export warns when it has to leave out an image that exceeds the size limit. Layered TIFF files now import.\n- Windows: fixed issues with regional settings and scripts, JSX imports of sibling files and paths with spaces, and decoding of pasted content.\n\n### FreeBSD\n\nThis release has no FreeBSD aarch64 build. FreeBSD's aarch64 Rust packages were temporarily out of step with the x86_64 ones, which stopped that build. Everything above is fixed on all other platforms, including FreeBSD x86_64. If you're on FreeBSD aarch64, keep using [0.25.1](https://github.com/storytold/vectorcraft/releases/tag/v0.25.1). We expect the next release to include it again.\n\n[Full changelog](https://github.com/storytold/vectorcraft/compare/v0.25.1...v0.25.2)\n",
@@ -838,43 +838,43 @@
        "name": "vectorcraft-0.25.2-linux-x86_64.AppImage",
        "size_bytes": 212543992,
        "download_url": "https://github.com/Labtoso/Artcraft/releases/download/v0.25.2/vectorcraft-0.25.2-linux-x86_64.AppImage",
-       "sha256": "c342a829a550e9dc2d1d739d9a810baf935a63e3919e1f61e92563c52dbf520e"
+       "sha256": "41386c6c80db9adb1942120032ea6e11f1292642957c3e57a6bd281ca4a29227"
       },
       {
        "name": "vectorcraft-0.25.2-linux-x86_64.AppImage.zsync",
        "size_bytes": 363489,
        "download_url": "https://github.com/Labtoso/Artcraft/releases/download/v0.25.2/vectorcraft-0.25.2-linux-x86_64.AppImage.zsync",
-       "sha256": "3cefcdbce39754972ef285e9a7faae0b39f0762f1292fd4c91cc2790ca94f504"
+       "sha256": "c8ed20f4bc12f576266f3efe338faf9c8495919f90bfb7ae53170a6d0526f1b6"
       },
       {
        "name": "vectorcraft-0.25.2-linux-x86_64.deb",
-       "size_bytes": 230557964,
+       "size_bytes": 230557940,
        "download_url": "https://github.com/Labtoso/Artcraft/releases/download/v0.25.2/vectorcraft-0.25.2-linux-x86_64.deb",
-       "sha256": "209fa9f8a4b6275f00b572a4e722b7dad0c434ea22685d5a594adf817aa58589"
+       "sha256": "28a4d4bc60a7134c5bcf19a49225c8f9cf8c06382f09f8c17fe2e40130f50eb1"
       },
       {
        "name": "vectorcraft-0.25.2-linux-x86_64.rpm",
-       "size_bytes": 237048830,
+       "size_bytes": 237048833,
        "download_url": "https://github.com/Labtoso/Artcraft/releases/download/v0.25.2/vectorcraft-0.25.2-linux-x86_64.rpm",
-       "sha256": "3465529d99f726c11c732900230f92616c5896ebb044a4bd6c2b2807aeeffa51"
+       "sha256": "37eeb2602d6c5454e8fe79026ef012c41ce0c21f97b50818c92fbee6a76be552"
       },
       {
        "name": "vectorcraft-0.25.2-linux-x86_64.tar.gz",
-       "size_bytes": 228279260,
+       "size_bytes": 228279262,
        "download_url": "https://github.com/Labtoso/Artcraft/releases/download/v0.25.2/vectorcraft-0.25.2-linux-x86_64.tar.gz",
-       "sha256": "f56238d49e4e7f05c324373045d3eeb5526d0b2e46c86aae4f2c0eb38e1d25af"
+       "sha256": "43669d568775fb394e02fa0ddf03f41ee0420cc09c4fc6638dc950de86920096"
       },
       {
        "name": "vectorcraft-0.25.2-windows-x64-portable.zip",
-       "size_bytes": 240404146,
+       "size_bytes": 240404135,
        "download_url": "https://github.com/Labtoso/Artcraft/releases/download/v0.25.2/vectorcraft-0.25.2-windows-x64-portable.zip",
-       "sha256": "3242725ef7993768e08a857a570b671d99b9fc1bac45cd9a5bfc543f439d2fff"
+       "sha256": "b4ea10e3ca3c0e9cd84e420a9eb6095fb64f45256e4b73cb8b93431fae6ba6c5"
       },
       {
        "name": "vectorcraft-0.25.2-windows-x64.msi",
-       "size_bytes": 184782848,
+       "size_bytes": 184762368,
        "download_url": "https://github.com/Labtoso/Artcraft/releases/download/v0.25.2/vectorcraft-0.25.2-windows-x64.msi",
-       "sha256": "554bb2344c6a85cce6b97b87997cd88801dceabffb06052b72b8804618fc9427"
+       "sha256": "bea1eb94303ec2a37e7c4242c4a0f465409ea65882624914847bfa8c0f632a3d"
       }
      ]
     }
