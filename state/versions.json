@@ -817,49 +817,49 @@
     "version": "0.25.2",
     "tag": "vectorcraft-v0.25.2",
     "debrand_rev": "4",
-    "published_at": "2026-12-04T16:56:12Z",
+    "published_at": "2026-12-05T07:19:40Z",
     "notes": "## Added\n- VectorCraft 0.25.2, built from the original release [v0.25.2](https://github.com/storytold/vectorcraft/releases/tag/v0.25.2) without community links (Discord, social networks).\n\n## Fixed\n- Everything the original v0.25.2 fixed, see its release notes below.\n\n## Install\n- Easiest: install the **ArtCraft Launcher** from the [suite release](https://github.com/Labtoso/Artcraft/releases/tag/suite); it installs and updates every app.\n- Or download the file for your system below: `windows-x64.msi` (installer) or `windows-x64.zip` (portable) for Windows, `.AppImage`, `.deb`, `.rpm` or `.tar.gz` for Linux, `macos-universal.dmg` for macOS (Apple silicon and Intel). Checksums are in `SHA256SUMS`.\n- macOS: the apps are not notarized by Apple. After the first start, open *System Settings → Privacy & Security* and click *Open Anyway* (or run `xattr -dr com.apple.quarantine /Applications/<App>.app`).\n\n---\n\n### Original release notes\n\n## What changed in 0.25.2\n\n- Wheel and Ctrl+wheel zoom stay anchored under the pointer instead of the center of the canvas, horizontal Ctrl+wheel works, and Ctrl+0 fits the active artboard. With Zoom with Scroll Wheel and Animated Zoom enabled, wheel zoom is eased.\n- Fixed flickering progress during Open and Save, document panel scrolling, floating panels and Tools windows, and panel docking on native Wayland. The Tools palette comes back after Home.\n- Fixed Pen nib transparency, cursor scaling, Space staying held after a canvas closes, and miter spikes on sharp corners. Thin curves are smoother, whole-path selection handles are back, moving paths and images is faster, and the wheel edits values in Transform when you hover over them.\n- Shape Builder, Divide and Live Paint report when artwork is too complex before changing anything, instead of stalling.\n- PDF and AI files: fixed joined meshes, large embedded editing data, story text variable bindings, Crop Box and trim box handling, and dashed strokes in AI export. Very large images export more reliably, and PDF export warns when it has to leave out an image that exceeds the size limit. Layered TIFF files now import.\n- Windows: fixed issues with regional settings and scripts, JSX imports of sibling files and paths with spaces, and decoding of pasted content.\n\n### FreeBSD\n\nThis release has no FreeBSD aarch64 build. FreeBSD's aarch64 Rust packages were temporarily out of step with the x86_64 ones, which stopped that build. Everything above is fixed on all other platforms, including FreeBSD x86_64. If you're on FreeBSD aarch64, keep using [0.25.1](https://github.com/storytold/vectorcraft/releases/tag/v0.25.1). We expect the next release to include it again.\n\n[Full changelog](https://github.com/storytold/vectorcraft/compare/v0.25.1...v0.25.2)\n",
     "assets": [
       {
         "name": "vectorcraft-0.25.2-linux-x86_64.AppImage",
         "size_bytes": 212543992,
-        "sha256": "41386c6c80db9adb1942120032ea6e11f1292642957c3e57a6bd281ca4a29227",
+        "sha256": "807a4d1bd6c04295b13f15cc761df974eb04689db069cb4fd4b2449aea3a3486",
         "download_url": "https://github.com/Labtoso/Artcraft/releases/download/v0.25.2/vectorcraft-0.25.2-linux-x86_64.AppImage"
       },
       {
         "name": "vectorcraft-0.25.2-linux-x86_64.AppImage.zsync",
         "size_bytes": 363489,
-        "sha256": "c8ed20f4bc12f576266f3efe338faf9c8495919f90bfb7ae53170a6d0526f1b6",
+        "sha256": "2f6feeb0270d737a6fb6b9d1ca2124049b559934b289727c903f8d02650ba225",
         "download_url": "https://github.com/Labtoso/Artcraft/releases/download/v0.25.2/vectorcraft-0.25.2-linux-x86_64.AppImage.zsync"
       },
       {
         "name": "vectorcraft-0.25.2-linux-x86_64.deb",
-        "size_bytes": 230557940,
-        "sha256": "28a4d4bc60a7134c5bcf19a49225c8f9cf8c06382f09f8c17fe2e40130f50eb1",
+        "size_bytes": 230557946,
+        "sha256": "eff56204c77043324a393982b39a03981ec1677686f3f99e5b93ed5fdf182b41",
         "download_url": "https://github.com/Labtoso/Artcraft/releases/download/v0.25.2/vectorcraft-0.25.2-linux-x86_64.deb"
       },
       {
         "name": "vectorcraft-0.25.2-linux-x86_64.rpm",
-        "size_bytes": 237048833,
-        "sha256": "37eeb2602d6c5454e8fe79026ef012c41ce0c21f97b50818c92fbee6a76be552",
+        "size_bytes": 237048842,
+        "sha256": "9474e1dcbbd4ed0ee775146fe8859a89607345bbbc9ffc3950c4ac6dc3925557",
         "download_url": "https://github.com/Labtoso/Artcraft/releases/download/v0.25.2/vectorcraft-0.25.2-linux-x86_64.rpm"
       },
       {
         "name": "vectorcraft-0.25.2-linux-x86_64.tar.gz",
-        "size_bytes": 228279262,
-        "sha256": "43669d568775fb394e02fa0ddf03f41ee0420cc09c4fc6638dc950de86920096",
+        "size_bytes": 228279054,
+        "sha256": "a184fd22c02085e2222ada64513f3098d55b81c1d1e0b08d3bad4d480831332c",
         "download_url": "https://github.com/Labtoso/Artcraft/releases/download/v0.25.2/vectorcraft-0.25.2-linux-x86_64.tar.gz"
       },
       {
         "name": "vectorcraft-0.25.2-windows-x64-portable.zip",
         "size_bytes": 240404135,
-        "sha256": "b4ea10e3ca3c0e9cd84e420a9eb6095fb64f45256e4b73cb8b93431fae6ba6c5",
+        "sha256": "db30456c0058b8e55fd74ab3cdcb66cb27b9bbf24bb847afd8e2bac36de9f199",
         "download_url": "https://github.com/Labtoso/Artcraft/releases/download/v0.25.2/vectorcraft-0.25.2-windows-x64-portable.zip"
       },
       {
         "name": "vectorcraft-0.25.2-windows-x64.msi",
-        "size_bytes": 184762368,
-        "sha256": "bea1eb94303ec2a37e7c4242c4a0f465409ea65882624914847bfa8c0f632a3d",
+        "size_bytes": 184778752,
+        "sha256": "8fd681a72d81cb811f61aca7412efe4f284f3b34b2dd5c44ab2b1a2b31371e4f",
         "download_url": "https://github.com/Labtoso/Artcraft/releases/download/v0.25.2/vectorcraft-0.25.2-windows-x64.msi"
       }
     ]
@@ -868,66 +868,66 @@
     "name": "WordCraft",
     "tagline": "WordCraft: an open-source, clean-room word processor in pure Rust",
     "repo": "wordcraft",
-    "upstream_tag": "v0.20.0",
-    "version": "0.20.0",
-    "tag": "wordcraft-v0.20.0",
+    "upstream_tag": "v0.20.1",
+    "version": "0.20.1",
+    "tag": "wordcraft-v0.20.1",
     "debrand_rev": "4",
-    "published_at": "2026-12-04T14:15:01Z",
-    "notes": "## Added\n- WordCraft 0.20.0, built from the original release [v0.20.0](https://github.com/storytold/wordcraft/releases/tag/v0.20.0) without community links (Discord, social networks).\n\n## Fixed\n- Everything the original v0.20.0 fixed, see its release notes below.\n\n## Install\n- Easiest: install the **ArtCraft Launcher** from the [suite release](https://github.com/Labtoso/Artcraft/releases/tag/suite); it installs and updates every app.\n- Or download the file for your system below: `windows-x64.msi` (installer) or `windows-x64.zip` (portable) for Windows, `.AppImage`, `.deb`, `.rpm` or `.tar.gz` for Linux, `macos-universal.dmg` for macOS (Apple silicon and Intel). Checksums are in `SHA256SUMS`.\n- macOS: the apps are not notarized by Apple. After the first start, open *System Settings → Privacy & Security* and click *Open Anyway* (or run `xattr -dr com.apple.quarantine /Applications/<App>.app`).\n\n---\n\n### Original release notes\n\n# WordCraft v0.20.0\n\n## Headline: the interface now runs on the craft UI framework (#7101)\n\nThe whole interface (ribbon, backstage, dialogs, panes, canvas chrome, keytips) was ported from the\nlegacy egui code onto the shared craft framework. Behaviour and layout aim to match v0.19.1; a long\ntail of regressions found against v0.18.1/v0.19.1 was fixed before this release (#7671 and its\nsub-issues: focus after reopen, Cut/Copy state, menu shortcuts, File pages, dialog captions and\npreviews, list frames, clipped labels, dark-mode text curve, Read Mode table fit, Customize\nRibbon/QAT/Keyboard layouts, Symbol and Diagram galleries). A large set of UI tests was restored or\nadapted to the new framework.\n\n## Changes by area\n\n### Layout and fidelity\n- Body text wraps around page-anchored text frames; footnotes from them are placed; frames in table cells stay in the cell and join (#8521, #8555, #8475, #6523, #6535).\n- Top-and-Bottom objects in a paragraph's space before push it down correctly (#7276, #8643, #8644).\n- Line spacing: multiples scale the tallest run; inline pictures use whole-twip heights; kerning handled at line ends and in ligatures (#8342, #8341, #8343, #8636).\n- Fonts: a character the Times New Roman twin lacks keeps the twin's line height (#8344).\n- Tables: kept-with-table rules, compat-mode 12/14 page-foot behaviour, merged-cell text on the first page, right-to-left cell margins, turned text in rows (#3832-#3834, #8331, #6941, #6528, #6529).\n- Tabs, justification, hidden paragraph marks, ideograph spacing, document grid, list-number kerning (#4614, #5887, #6913, #6634, #6642, #6457).\n- Read Mode: indented and negatively indented tables stay readable; 4 columns at 1440 px (#8121, #8039, #8038).\n\n### Editing and commands\n- Review: Delete All Comments / All Resolved Comments; Accept/Reject All keeps referenced revision records; resolve-and-advance actions bindable; trailing removed paragraph handling (#7836, #8179, #8282, #8410).\n- Insert Index no longer adds a second index when one is in a table or text box; Insert Citation cites the source just edited (#8036, #7965).\n- Paste: copied tables paste into table cells like Word; table structure kept on copy and paste; text boxes and frames copy and paste (#6742, #5916, #5859).\n- Format toggles follow the first character of a partly formatted selection; Merge Formatting keeps only shown emphasis (#6519, #7177).\n- Content controls keep formatting and keyboard focus; Replace With curls typed quotes (#7880, #7876, #7949).\n- Compare diffs footnotes and endnotes and detects replaced image bytes (#5870, #6123).\n- Fields: CREATEDATE stays on the creation date; German date fields; date-picture literals (#6337, #8629, #7262, #3513).\n- Turkic case mapping in Change Case; RTL digits/punctuation order; equations step with Left/Right (#3503, #2186, #4169).\n- Mail merge: ODS cells read typed values; recipient list guarded (#6732, #8519, #4055).\n\n### Formats, PDF and validation\n- `wordcraft validate`: structural .docx integrity checker, with many follow-up grading fixes (#5875 and others).\n- PDF export tags tables (Table/TR/TH/TD), links, and figure tags (#6581, #6578, #4823, #8593).\n- File > Export to DOCX/ODT/RTF writes a copy and keeps the document's file (#6446).\n- Formats report a conversion they could not make; ODT list items and DOCX nested-group text boxes fixed after the repin (#8371, #8089, #8087).\n- Native print asks for the document's own paper size (#6997).\n- CLI: repeated `--save` honoured in `run` (#8188).\n\n### Interface languages and accessibility\n- Hindi added as an interface and Review language (#8252, #8180).\n- Keyboard focus returns to the page after dialogs close; keytips fixes (Search on Alt/F10, Q; QAT badges) (#7467, #7619, #7612).\n\n### Multiple windows\n- On Wayland, Windows and macOS there's no root window any more: closing the first of several windows leaves the others where they are, with their own documents (#8624, #7822).\n- Closing a window with unsaved changes asks in that window; other windows wait until it's answered (#8624, #8277).\n- macOS: Cmd+Q and WordCraft › Quit ask about each unsaved document, then quit (#8741).\n- Files dropped on any document window open (#8624).\n- Automation: `file.close {\"save\": true}` saves before closing; `ui.closeWindow {\"window\"}` closes a named window (#8624).\n\n### Performance\n- Word count, ribbon pickers, Undo history, layout caches, glyph and media caches, and render buffers are cheaper; Linux sets a malloc trim threshold at startup (#7898-#7914, #8149, #8222).\n\n### Platforms and packaging\n- macOS: About from the app menu; UI languages declared for open/save panels; bundle localizations synced; `wordcraft-cli` ships inside WordCraft.app (#7183, #4405, #8322, #8426).\n- Linux: GNOME Wayland window controls without bundled fonts; software-drawn windows stop system-following animations (#6078, #7647).\n- Windows: default graphics backend qualified (#6702).\n- Nightly channel with its own profile and launcher, co-installable Linux packages (#8126, #7746, #7829).\n\n## Known issues\n- On X11 and XWayland, document windows keep a visible root window: closing the first of several windows moves another document into it (#7752). Other platforms don't have this.\n- Save As and Open aren't attached to their document window: on macOS they open as a separate window, not a sheet, and on Windows the document window stays clickable while they're open (storytold/craft-libs#5232).\n\n## Credits\n\nContributors with merged PRs since v0.19.1 (GitHub usernames): batistalucasv, benandez, codeiou,\nreubgr, dfgodvan, dylanmtaylor, Zaxaerith, RickiNano, jayzed80, dotCooCoo, TheGalitube, matstrange,\nfluorine, skylartaylor, OPUZZLES, finwarman, divyanshu2074, yoriswind, pakiat, mmazzieri,\nmidasmatterhorn, mahesh-desu, Higgs32584, FredApps, x-labb, VoiceLessQ, vangel76, Terra854,\nSlavenDj. Names they chose for themselves are in About > Contributors (`contributors/people.toml`).\n\nAI models credited via Co-Authored-By trailers are listed in About > Models.\n",
+    "published_at": "2026-12-05T07:19:40Z",
+    "notes": "## Added\n- WordCraft 0.20.1, built from the original release [v0.20.1](https://github.com/storytold/wordcraft/releases/tag/v0.20.1) without community links (Discord, social networks).\n\n## Fixed\n- Everything the original v0.20.1 fixed, see its release notes below.\n\n## Install\n- Easiest: install the **ArtCraft Launcher** from the [suite release](https://github.com/Labtoso/Artcraft/releases/tag/suite); it installs and updates every app.\n- Or download the file for your system below: `windows-x64.msi` (installer) or `windows-x64.zip` (portable) for Windows, `.AppImage`, `.deb`, `.rpm` or `.tar.gz` for Linux, `macos-universal.dmg` for macOS (Apple silicon and Intel). Checksums are in `SHA256SUMS`.\n- macOS: the apps are not notarized by Apple. After the first start, open *System Settings → Privacy & Security* and click *Open Anyway* (or run `xattr -dr com.apple.quarantine /Applications/<App>.app`).\n\n---\n\n### Original release notes\n\n## What's Changed\n* Release 0.20.1: maximize and full screen on Windows again (#8838) by @skylartaylor in https://github.com/storytold/wordcraft/pull/8914\n\n\n**Full Changelog**: https://github.com/storytold/wordcraft/compare/v0.20.0...v0.20.1\n",
     "assets": [
       {
-        "name": "wordcraft-0.20.0-linux-x86_64.AppImage",
-        "size_bytes": 155679224,
-        "sha256": "6a1758faabce76c65864a03e7d1d3d231328334a99acfe63e84b1f5b9854e586",
-        "download_url": "https://github.com/Labtoso/Artcraft/releases/download/v0.20.0/wordcraft-0.20.0-linux-x86_64.AppImage"
+        "name": "wordcraft-0.20.1-linux-x86_64.AppImage",
+        "size_bytes": 155711992,
+        "sha256": "abd0081ba236717766f9c79ae763084716da9e61b5da0072fd1c349791dc8d00",
+        "download_url": "https://github.com/Labtoso/Artcraft/releases/download/v0.20.1/wordcraft-0.20.1-linux-x86_64.AppImage"
       },
       {
-        "name": "wordcraft-0.20.0-linux-x86_64.AppImage.zsync",
-        "size_bytes": 266304,
-        "sha256": "81778e4396cd48f7ff7e1782f0f9b2e9f3bd57c65a09e38150988a27db7a3dbb",
-        "download_url": "https://github.com/Labtoso/Artcraft/releases/download/v0.20.0/wordcraft-0.20.0-linux-x86_64.AppImage.zsync"
+        "name": "wordcraft-0.20.1-linux-x86_64.AppImage.zsync",
+        "size_bytes": 266360,
+        "sha256": "f52f801d54ac8b3712317d4fc9697a924afbd93c9c07b6bed29b2aa833260f6a",
+        "download_url": "https://github.com/Labtoso/Artcraft/releases/download/v0.20.1/wordcraft-0.20.1-linux-x86_64.AppImage.zsync"
       },
       {
-        "name": "wordcraft-0.20.0-linux-x86_64.deb",
-        "size_bytes": 169040264,
-        "sha256": "5eaa59a332a457871cfc7d46e149e9facd80cfafa19fbb83a0f97fb69ef74cc4",
-        "download_url": "https://github.com/Labtoso/Artcraft/releases/download/v0.20.0/wordcraft-0.20.0-linux-x86_64.deb"
+        "name": "wordcraft-0.20.1-linux-x86_64.deb",
+        "size_bytes": 169059162,
+        "sha256": "595f0fb8677a0f5559b59699be8554b698b67066b98bb5addc94d83f2113dc65",
+        "download_url": "https://github.com/Labtoso/Artcraft/releases/download/v0.20.1/wordcraft-0.20.1-linux-x86_64.deb"
       },
       {
-        "name": "wordcraft-0.20.0-linux-x86_64.rpm",
-        "size_bytes": 173612795,
-        "sha256": "d38d8271a44683ce1220bcaa80028711914cc94ebc9a907d9e72f126a6eece10",
-        "download_url": "https://github.com/Labtoso/Artcraft/releases/download/v0.20.0/wordcraft-0.20.0-linux-x86_64.rpm"
+        "name": "wordcraft-0.20.1-linux-x86_64.rpm",
+        "size_bytes": 173633737,
+        "sha256": "68fb455bb131bb3e4c54a5d265411b80f71ccd38104532859d49a9e0493fc0c4",
+        "download_url": "https://github.com/Labtoso/Artcraft/releases/download/v0.20.1/wordcraft-0.20.1-linux-x86_64.rpm"
       },
       {
-        "name": "wordcraft-0.20.0-linux-x86_64.tar.gz",
-        "size_bytes": 167083142,
-        "sha256": "c597bbb70ef14acc1a656dab5aca9cdfc8e6845dc8dbfefcf68c4438f4393ac6",
-        "download_url": "https://github.com/Labtoso/Artcraft/releases/download/v0.20.0/wordcraft-0.20.0-linux-x86_64.tar.gz"
+        "name": "wordcraft-0.20.1-linux-x86_64.tar.gz",
+        "size_bytes": 167093984,
+        "sha256": "158df39145c3fd5983443d4d8855df4ec70a0ae060cf10da48bfd7b885f18f6d",
+        "download_url": "https://github.com/Labtoso/Artcraft/releases/download/v0.20.1/wordcraft-0.20.1-linux-x86_64.tar.gz"
       },
       {
-        "name": "wordcraft-0.20.0-macos-universal.dmg",
-        "size_bytes": 338977707,
-        "sha256": "0efa8c74d9e7c7621f52c2aff4ff4cd472c723866959d43ef29632c31f222007",
-        "download_url": "https://github.com/Labtoso/Artcraft/releases/download/v0.20.0/wordcraft-0.20.0-macos-universal.dmg"
+        "name": "wordcraft-0.20.1-macos-universal.dmg",
+        "size_bytes": 338949996,
+        "sha256": "51f694d74885833dfe6baf014af098aeb0d78512582dda61d7df6509e37c3be3",
+        "download_url": "https://github.com/Labtoso/Artcraft/releases/download/v0.20.1/wordcraft-0.20.1-macos-universal.dmg"
       },
       {
-        "name": "wordcraft-0.20.0-windows-x64-portable.zip",
-        "size_bytes": 166874850,
-        "sha256": "e4c22071b0d3bd6050139e1c6bc8a1134819faf5e52855389eca725bb6741df0",
-        "download_url": "https://github.com/Labtoso/Artcraft/releases/download/v0.20.0/wordcraft-0.20.0-windows-x64-portable.zip"
+        "name": "wordcraft-0.20.1-windows-x64-portable.zip",
+        "size_bytes": 166890315,
+        "sha256": "9502cc4e7cf9c8d4de81201226c450687235093c1ec66bb2b868f03264c77861",
+        "download_url": "https://github.com/Labtoso/Artcraft/releases/download/v0.20.1/wordcraft-0.20.1-windows-x64-portable.zip"
       },
       {
-        "name": "wordcraft-0.20.0-windows-x64.msi",
-        "size_bytes": 130719744,
-        "sha256": "5cf74ca6ff5413f0c9ced9208eea76618bb8d27663d4030409e0064b5f5ae491",
-        "download_url": "https://github.com/Labtoso/Artcraft/releases/download/v0.20.0/wordcraft-0.20.0-windows-x64.msi"
+        "name": "wordcraft-0.20.1-windows-x64.msi",
+        "size_bytes": 130707456,
+        "sha256": "a6dc3ae0c57ad583a75d3974499612c7c79c6444a2bc9ad7d86cff8b5c07756d",
+        "download_url": "https://github.com/Labtoso/Artcraft/releases/download/v0.20.1/wordcraft-0.20.1-windows-x64.msi"
       },
       {
-        "name": "wordcraft-cli-0.20.0-macos-universal.zip",
-        "size_bytes": 117595778,
-        "sha256": "0449b04037d9d6595f631d1bc88bd798666864ac48620a1ee5a5252b1e8f1dcf",
-        "download_url": "https://github.com/Labtoso/Artcraft/releases/download/v0.20.0/wordcraft-cli-0.20.0-macos-universal.zip"
+        "name": "wordcraft-cli-0.20.1-macos-universal.zip",
+        "size_bytes": 117579811,
+        "sha256": "e345cede0d5c3140c0bed5a3a05735aab2442fecda5800feca7fbc86e47989f5",
+        "download_url": "https://github.com/Labtoso/Artcraft/releases/download/v0.20.1/wordcraft-cli-0.20.1-macos-universal.zip"
       }
     ]
   },
