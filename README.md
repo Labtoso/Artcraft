@@ -43,7 +43,7 @@ The original apps have buttons and links to Discord and social networks in many 
 | [SoundCraft](apps/soundcraft/README.md) | Digital audio workstation | [0.19.0](https://github.com/Labtoso/Artcraft/releases/tag/soundcraft-v0.19.0) | [Original](https://github.com/storytold/soundcraft) |
 | [TextureCraft](apps/texturecraft/README.md) | 3D texture painting | [0.5.0](https://github.com/Labtoso/Artcraft/releases/tag/texturecraft-v0.5.0) | [Original](https://github.com/storytold/texturecraft) |
 | [VectorCraft](apps/vectorcraft/README.md) | Vector illustration | [0.25.2](https://github.com/Labtoso/Artcraft/releases/tag/vectorcraft-v0.25.2) | [Original](https://github.com/storytold/vectorcraft) |
-| [WordCraft](apps/wordcraft/README.md) | Word processing | [0.20.0](https://github.com/Labtoso/Artcraft/releases/tag/wordcraft-v0.20.0) | [Original](https://github.com/storytold/wordcraft) |
+| [WordCraft](apps/wordcraft/README.md) | Word processing | [0.20.1](https://github.com/Labtoso/Artcraft/releases/tag/wordcraft-v0.20.1) | [Original](https://github.com/storytold/wordcraft) |
 <!-- apps:end -->
 
 Every app has its own folder under [`apps/`](apps/) with a description, the current version, downloads and any extra rules.
