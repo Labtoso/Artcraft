@@ -126,20 +126,33 @@ jobs:
             _artcraft/build/${{ matrix.app.id }}.safe.patch
             _artcraft/build/${{ matrix.app.id }}.report.json
 
-  build:
+  plan-builds:
     needs: [discover, prepare]
-    if: always() && needs.discover.outputs.any == 'true'
+    if: always() && !cancelled() && needs.discover.outputs.any == 'true'
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      any: ${{ steps.plan.outputs.any }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: patch-*
+          path: prepared
+      - id: plan
+        env:
+          MATRIX: ${{ needs.discover.outputs.matrix }}
+        run: python3 tools/platforms.py "$MATRIX" prepared >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: plan-builds
+    if: ${{ !cancelled() && needs.plan-builds.outputs.any == 'true' }}
     runs-on: ${{ matrix.os.runner }}
-    timeout-minutes: 120
+    timeout-minutes: ${{ matrix.os.name == 'macos' && matrix.app.id == 'vectorcraft' && 240 || 120 }}
     strategy:
       fail-fast: false
       max-parallel: 20
-      matrix:
-        app: ${{ fromJson(needs.discover.outputs.matrix) }}
-        os:
-          - { name: windows, runner: windows-latest }
-          - { name: linux, runner: ubuntu-22.04 }
-          - { name: macos, runner: macos-15 }
+      matrix: ${{ fromJson(needs.plan-builds.outputs.matrix) }}
     env:
       CARGO_TERM_COLOR: always
       CARGO_INCREMENTAL: 0
@@ -209,8 +222,20 @@ jobs:
         env:
           CRAFT_FONTS_DIR: ${{ github.workspace }}/craft-fonts
         run: |
-          bash packaging/macos/package.sh --arch universal 2>&1 | tee build.log
-          exit ${PIPESTATUS[0]}
+          set -o pipefail
+          if [ "${{ matrix.app.id }}" = vectorcraft ] &&
+             grep -q -- '--skip-build' packaging/macos/package.sh; then
+            export CARGO_TARGET_DIR="${CARGO_TARGET_DIR:-$PWD/target}"
+            {
+              for target in aarch64-apple-darwin x86_64-apple-darwin; do
+                echo "Building $target"
+                time cargo build --release --locked -p vectorcraft -p vectorcraft-cli --target "$target" || exit "$?"
+              done
+              time bash packaging/macos/package.sh --arch universal --skip-build
+            } 2>&1 | tee build.log
+          else
+            bash packaging/macos/package.sh --arch universal 2>&1 | tee build.log
+          fi
       # Self-repair: when the debranded build fails, build again with only the links rewritten
       # (buttons stay, but every link points here), so a new version still ships.
       - name: Fallback build with links only
@@ -267,8 +292,8 @@ jobs:
           overwrite: true
 
   publish:
-    needs: [discover, build]
-    if: always() && needs.discover.outputs.any == 'true'
+    needs: [discover, plan-builds, build]
+    if: always() && !cancelled() && needs.discover.outputs.any == 'true'
     runs-on: ubuntu-latest
     steps:
       # the newest main, so state/versions.json holds everything published so far
@@ -290,14 +315,6 @@ jobs:
             [ -d "$d" ] || continue
             name="${d#_dist/dist-}"; app="${name%-*}"
             mkdir -p "dist/$app"; cp "$d"/* "dist/$app/"
-          done
-          # an app counts only when Windows and Linux built; a missing macOS build is reported
-          for app in $(ls dist); do
-            if [ ! -d "_dist/dist-$app-windows" ] || [ ! -d "_dist/dist-$app-linux" ]; then
-              echo "$app: not every platform built, keeping the previous version"; rm -rf "dist/$app"
-            elif [ ! -d "_dist/dist-$app-macos" ]; then
-              echo "::warning title=macOS::$app: the macOS build failed, publishing Windows and Linux only"
-            fi
           done
       - name: Publish releases
         env:
@@ -361,7 +378,7 @@ jobs:
   # Self-repair: a failed run starts one fresh run right away (runners and downloads fail now and
   # then); only when that one fails too, an issue is opened.
   retry:
-    needs: [discover, prepare, build, publish]
+    needs: [discover, prepare, plan-builds, build, publish]
     if: failure() && inputs.retry != true
     runs-on: ubuntu-latest
     permissions:
@@ -372,7 +389,7 @@ jobs:
         run: gh workflow run update.yml --repo "${{ github.repository }}" --ref main -f retry=true
 
   notify:
-    needs: [discover, prepare, build, publish, keepalive]
+    needs: [discover, prepare, plan-builds, build, publish, keepalive]
     if: failure() && inputs.retry == true
     runs-on: ubuntu-latest
     steps:

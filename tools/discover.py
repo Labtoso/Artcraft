@@ -20,6 +20,8 @@ import re
 import sys
 import urllib.request
 
+from platforms import build_plan
+
 UPSTREAM = os.environ.get("UPSTREAM", "storytold")
 LAUNCHER_REPO = "craft-launcher"
 NOT_APPS = {"artcraft", "crafthub"}
@@ -80,6 +82,12 @@ def pretty_name(app_id: str) -> str:
     return special.get(base, base.capitalize()) + "Craft"
 
 
+def launcher_uses_signed_catalog(tag: str) -> bool:
+    feed = raw(LAUNCHER_REPO, tag, "crates/core/src/feed.rs")
+    # Fail closed if the expected entry point could not be fetched.
+    return feed is None or "FEED_SIGNATURE_URL" in feed or "parse_signed_catalog" in feed
+
+
 def main() -> int:
     os.makedirs("build", exist_ok=True)
     state = {}
@@ -98,6 +106,7 @@ def main() -> int:
         apps.setdefault(a["id"], a)
     apps["artcraft-launcher"] = {"id": "artcraft-launcher", "name": "ArtCraft Launcher", "tagline": "Installs and updates the Craft App Suite", "repo": LAUNCHER_REPO}
 
+    rev = debrand_rev()
     found, matrix = [], []
     for app_id, a in sorted(apps.items()):
         rel = launcher if app_id == "artcraft-launcher" else api(f"/repos/{UPSTREAM}/{a['repo']}/releases/latest")
@@ -123,13 +132,15 @@ def main() -> int:
             "upstream_notes": (rel.get("body") or "")[:20000],
         }
         found.append(entry)
-        built = state.get(app_id, {})
-        # self-repair: a version published without one of the systems (a build or upload that
-        # failed) is built again on the next run
-        systems = {s for s in ("windows", "linux", "macos") if any(s in x["name"] for x in built.get("assets", []))}
-        missing = bool(built) and systems != {"windows", "linux", "macos"}
-        if force == "all" or app_id in forced or missing or built.get("upstream_tag") != tag or built.get("debrand_rev") != debrand_rev() or built.get("version") != version:
-            matrix.append({k: entry[k] for k in ("id", "name", "repo", "tag", "version", "fonts_ref")})
+        # The new launcher verifies a signed catalog. Until this fork publishes one, retain
+        # its working last release rather than replacing authentication with unsigned JSON.
+        if app_id == "artcraft-launcher" and launcher_uses_signed_catalog(tag):
+            print(f"::warning title=Launcher update held::{tag} requires the signed catalog migration; keeping the existing launcher")
+            continue
+        platforms, repair = build_plan(entry, state.get(app_id, {}), rev, force == "all" or app_id in forced)
+        if platforms:
+            item = {k: entry[k] for k in ("id", "name", "repo", "tag", "version", "fonts_ref")}
+            matrix.append(dict(item, platforms=platforms, repair=repair, debrand_rev=rev))
 
     with open("build/discovered.json", "w", encoding="utf-8") as fh:
         json.dump(found, fh, indent=2)
