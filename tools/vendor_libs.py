@@ -81,7 +81,7 @@ def inline(value) -> str:
     return str(value)
 
 
-def standalone_manifest(text: str, libs_root: str) -> str:
+def standalone_manifest(text: str, libs_root: str, rev: str) -> str:
     """The crate's Cargo.toml without anything inherited from the craft-libs workspace."""
     with open(os.path.join(libs_root, "Cargo.toml"), "rb") as fh:
         ws = tomllib.load(fh)["workspace"]
@@ -99,7 +99,13 @@ def standalone_manifest(text: str, libs_root: str) -> str:
         spec = deps[name]
         spec = {"version": spec} if isinstance(spec, str) else dict(spec)
         if "path" in spec:
-            sys.exit(f"vendor_libs: craft-update now needs the craft-libs crate {name}; vendor it too")
+            # Use the same registered Git packages as the application. A second local copy
+            # would give Rust different Host/Theme types even at the exact same revision.
+            with open(os.path.join(libs_root, spec.pop("path"), "Cargo.toml"), "rb") as fh:
+                package_name = tomllib.load(fh)["package"]["name"]
+            if package_name != spec.get("package", name):
+                sys.exit(f"vendor_libs: {name} has unexpected Cargo package {package_name}")
+            spec.update(git=LIBS, rev=rev)
         feats = spec.get("features", []) + [f for f in extra.pop("features", []) if f not in spec.get("features", [])]
         spec.update(extra)
         if feats:
@@ -113,6 +119,8 @@ def standalone_manifest(text: str, libs_root: str) -> str:
 FEED_CHECK = '''/// Checks for an update against this copy's release feed (every app is published in one
 /// repository here, so its GitHub releases can't tell the apps apart).
 pub fn check_for_update(app: &App, http: &Http, current_version: &str) -> Result<Option<Release>, String> {
+    let installed = self_update::current_version(app, current_version).map(|v| v.to_string());
+    let current_version = installed.as_deref().unwrap_or(current_version);
     let text = http.get_feed(FEED_URL).map_err(|e| e.why)?;
     let feed: serde_json::Value = serde_json::from_str(&text).map_err(|e| format!("unreadable release feed ({e})"))?;
     let Some(entry) = feed["release_info"]["apps"].get(app.id) else { return Ok(None) };
@@ -144,7 +152,7 @@ pub fn check_for_update(app: &App, http: &Http, current_version: &str) -> Result
     let release = crate::release::parse_github_release(&github.to_string(), app.repo)?;
     if let Some(rel_v) = &release.version
         && let Some(cur_v) = crate::version::parse(current_version)
-        && crate::version::is_newer(rel_v, &cur_v)
+        && crate::version::offers_update(rel_v, &cur_v)
     {
         return Ok(Some(release));
     }
@@ -164,17 +172,21 @@ def patch_sources(crate: str):
     with open(path, "w", encoding="utf-8", newline="") as fh:
         fh.write(text)
 
-    path = os.path.join(crate, "src", "install.rs")
+    path = os.path.join(crate, "src", "install", "macos.rs")
+    if not os.path.isfile(path):
+        path = os.path.join(crate, "src", "install.rs")
     with open(path, encoding="utf-8") as fh:
         text = fh.read()
     # builds here are signed ad hoc (no Apple Developer ID); the checksum from the feed and the
     # bundle's version still have to match
-    text = sub(text, r"Self \{ team: Some\(TEAM_ID\), version: release\.version\.as_ref\(\) \}",
-               "Self { team: None, version: release.version.as_ref() }", path)
+    text = sub(text, r"(Self \{ team: )Some\(TEAM_ID\)(, version: release\.version\.as_ref\(\)(?:, quit_first: true)? \})",
+               r"\g<1>None\g<2>", path)
     with open(path, "w", encoding="utf-8", newline="") as fh:
         fh.write(text)
 
-    path = os.path.join(crate, "src", "self_update.rs")
+    path = os.path.join(crate, "src", "self_update", "helper.rs")
+    if not os.path.isfile(path):
+        path = os.path.join(crate, "src", "self_update.rs")
     with open(path, encoding="utf-8") as fh:
         text = fh.read()
     # Windows: builds here carry no Authenticode signature, and the original only updates a signed
@@ -188,8 +200,10 @@ def patch_sources(crate: str):
     path = os.path.join(crate, "src", "lib.rs")
     with open(path, encoding="utf-8") as fh:
         text = fh.read()
-    text = sub(text, r"/// Checks for an update against GitHub releases for the given app\.\npub fn check_for_update\(.*?\n\}\n",
-               lambda _: FEED_CHECK.replace("{SITE}", SITE), path, re.S)
+    text = sub(text, r"/// Checks for an update against GitHub releases for the given app\.\npub fn check_for_update\([^\n]*? -> Result<Option<Release>, (String|CheckError)> \{\n.*?\n\}\n",
+               lambda m: FEED_CHECK.replace("{SITE}", SITE).replace("Result<Option<Release>, String>", f"Result<Option<Release>, {m[1]}>"), path, re.S)
+    # Newer craft-update has a private loopback test helper; the fork's feed does not call it.
+    text = re.sub(r"(?m)^(fn check_releases_at\()", r"#[cfg_attr(not(test), allow(dead_code))]\n\1", text)
     with open(path, "w", encoding="utf-8", newline="") as fh:
         fh.write(text)
 
@@ -215,12 +229,16 @@ def main() -> int:
         print("vendor_libs: no craft-update dependency, nothing to do")
         return 0
     libs = checkout(rev)
+    upstream_lib = os.path.join(libs, "crates", "update", "src", "lib.rs")
+    with open(upstream_lib, encoding="utf-8") as fh:
+        if "SignedCatalog::fetch" in fh.read():
+            sys.exit("vendor_libs: this app uses a signed update catalog; keeping the current release until the fork can sign its own catalog")
     crate = os.path.join(src, DEST)
     shutil.rmtree(crate, ignore_errors=True)
     shutil.copytree(os.path.join(libs, "crates", "update"), crate)
     manifest = os.path.join(crate, "Cargo.toml")
     with open(manifest, encoding="utf-8") as fh:
-        text = standalone_manifest(fh.read(), libs)
+        text = standalone_manifest(fh.read(), libs, rev)
     with open(manifest, "w", encoding="utf-8", newline="") as fh:
         fh.write(text)
     patch_sources(crate)
