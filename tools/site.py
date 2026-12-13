@@ -29,6 +29,7 @@ import sys
 import time
 import urllib.parse
 import urllib.request
+from pathlib import Path
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -584,11 +585,21 @@ def main() -> int:
     b.add_argument("--out", default=os.path.join(ROOT, "_site"))
     b.add_argument("--discovered", default="build/discovered.json")
     b.add_argument("--upstream-catalog", action="store_true", help="include the verified upstream desktop catalog")
+    f = sub.add_parser("feed")
+    f.add_argument("--out", default=os.path.join(ROOT, "_site"))
     t = sub.add_parser("translate")
     t.add_argument("--texts", required=True)
     t.add_argument("--out", default=os.path.join(ROOT, "_site"))
     args = ap.parse_args()
     dst = os.path.join(args.out, BASE.strip("/"))
+
+    if args.cmd == "feed":
+        state = load_state()
+        if not state or "artcraft-launcher" not in state:
+            print("launcher state is incomplete; keeping the live feed", file=sys.stderr)
+            return 1
+        write_feed(dst, state)
+        return 0
 
     if args.cmd == "build":
         required = ("index.html", "apps/index.html", "download/index.html")
@@ -603,7 +614,9 @@ def main() -> int:
         if args.upstream_catalog:
             from site_catalog import fetch_verified_apps
             # Keep metadata from the canonical catalog when discovery has fewer details.
-            discovered += fetch_verified_apps()
+            captured = Path(args.raw).resolve().parent / ".site-catalog-download"
+            cache = Path(ROOT) / ".cache" / "site-catalog"
+            discovered += fetch_verified_apps(captured, cache)
         pages = Builder(args.raw, args.out, discovered).build()
         print(f"::notice title=Website::{pages} pages")
         return 0

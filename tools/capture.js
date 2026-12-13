@@ -21,6 +21,31 @@ function fileFor(out, url, type) {
   return f.startsWith(base + path.sep) ? f : null;
 }
 
+// Fetch public catalog bytes in the same browser session as the original page. Python
+// verifies the detached signature before the data is used or retained.
+async function captureCatalog(page, out) {
+  if (new URL(page.url()).origin !== ORIGIN) return;
+  const specs = [['launcher-catalog.toml', 1024 * 1024], ['launcher-catalog.toml.sig', 256]];
+  const files = await page.evaluate(async (specs) => Promise.all(specs.map(async ([name, limit]) => {
+    const res = await fetch('/' + name, { cache: 'no-store', signal: AbortSignal.timeout(20000) });
+    if (!res.ok) throw new Error(name + ': HTTP ' + res.status);
+    const reader = res.body.getReader();
+    const bytes = [];
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) return bytes;
+      if (bytes.length + value.length > limit) {
+        await reader.cancel();
+        throw new Error(name + ': file is too large');
+      }
+      for (const byte of value) bytes.push(byte);
+    }
+  })), specs);
+  const target = path.resolve(out, '..', '.site-catalog-download');
+  fs.mkdirSync(target, { recursive: true });
+  for (let i = 0; i < specs.length; i++) fs.writeFileSync(path.join(target, specs[i][0]), Buffer.from(files[i]));
+}
+
 (async () => {
   const out = process.argv[2] || 'raw';
   fs.mkdirSync(out, { recursive: true });
@@ -35,7 +60,8 @@ function fileFor(out, url, type) {
       try {
         const url = res.url();
         if (new URL(url).origin !== ORIGIN || res.request().method() !== 'GET' || res.status() !== 200) return;
-        if (MEDIA.test(new URL(url).pathname) || new URL(url).searchParams.has('_rsc')) return;
+        if (MEDIA.test(new URL(url).pathname) || new URL(url).searchParams.has('_rsc') ||
+            /^\/launcher-catalog\.toml(?:\.sig)?$/.test(new URL(url).pathname)) return;
         const type = res.headers()['content-type'] || '';
         // pages as the server sent them (before scripts ran), only from the page loads
         if (/text\/html/.test(type) && res.request().resourceType() !== 'document') return;
@@ -53,6 +79,9 @@ function fileFor(out, url, type) {
       const p = pages[i];
       try {
         await page.goto(ORIGIN + p, { waitUntil: 'networkidle', timeout: 60000 });
+        if (p === '/' && pages === queue) {
+          await captureCatalog(page, out).catch(e => console.warn('Catalog browser fetch: ' + e.message));
+        }
         await page.evaluate(async () => {
           for (let y = 0; y < document.body.scrollHeight; y += 500) { window.scrollTo(0, y); await new Promise(r => setTimeout(r, 100)); }
         });

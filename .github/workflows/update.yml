@@ -1,8 +1,8 @@
 name: Update apps
 
 # Every day at 01:00 German time: find new Craft apps and new versions of the apps and the
-# launcher upstream, debrand, build, publish, then copy the original website again and refresh
-# the launcher feed. Runs on its own; nothing to do by hand.
+# launcher upstream, debrand, build, publish, then refresh the launcher feed. The Website workflow
+# independently mirrors the original site once daily.
 
 on:
   schedule:
@@ -412,12 +412,13 @@ jobs:
           Run: $RUN"
           gh issue create --assignee Labtoso --title "$title" --body "$body" || gh issue create --title "$title" --body "$body"
 
-  site:
-    needs: [clock, discover, publish]
-    if: always() && needs.clock.outputs.go == 'true'
+  launcher-feed:
+    needs: [publish]
+    # The publisher can publish some apps and then fail on another; preserve those updates too.
+    if: always() && !cancelled() && (needs.publish.result == 'success' || needs.publish.result == 'failure')
     uses: ./.github/workflows/site.yml
     with:
-      use_discovery: ${{ needs.discover.result == 'success' }}
+      feed_only: true
     permissions:
       contents: write
       issues: write

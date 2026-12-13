@@ -4,15 +4,18 @@ name: Website
 # (tools/site_runtime.js), adds German and publishes it together with the launcher feed
 # (release_info.json) on the gh-pages branch, which GitHub Pages serves at
 # https://artcraft.labtoso.de/ (the custom domain; labtoso.github.io/Artcraft redirects there).
-# Runs daily at 01:00 German time as part of "Update apps", and after changes to the site tools.
+# Mirrors the site once a day independently of app builds; release jobs only refresh the feed.
 
 on:
   workflow_call:
     inputs:
-      use_discovery:
-        description: Use the desktop release candidates from Update apps
+      feed_only:
+        description: Publish only the launcher feed after app releases
         type: boolean
         default: false
+  schedule:
+    - cron: "17 1 * * *"
+      timezone: "Europe/Vienna"
   workflow_dispatch:
   push:
     branches: [main]
@@ -44,20 +47,29 @@ jobs:
         with:
           python-version: "3.12"
       - uses: actions/setup-node@v4
+        if: ${{ !inputs.feed_only }}
         with:
           node-version: "22"
-      - run: npm install --no-save playwright@1.56.1 && npx playwright install --with-deps chromium
-      - uses: actions/download-artifact@v4
-        if: inputs.use_discovery
+      - if: ${{ !inputs.feed_only }}
+        run: npm install --no-save playwright@1.56.1 && npx playwright install --with-deps chromium
+      - uses: actions/cache/restore@v4
+        if: ${{ !inputs.feed_only }}
         with:
-          name: discovered
-          path: build
+          path: .cache/site-catalog
+          key: signed-upstream-site-catalog-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: signed-upstream-site-catalog-
       - name: Copy the original website
+        if: ${{ !inputs.feed_only }}
         timeout-minutes: 20
         run: node tools/capture.js raw
       - name: Debrand
+        if: ${{ !inputs.feed_only }}
         run: python3 -u tools/site.py build --raw raw --out _site --upstream-catalog
+      - name: Rebuild launcher feed without mirroring the website
+        if: inputs.feed_only
+        run: python3 -u tools/site.py feed --out _site
       - name: German
+        if: ${{ !inputs.feed_only }}
         timeout-minutes: 25
         run: |
           python3 -m http.server 8000 --directory _site >/dev/null 2>&1 &
@@ -65,11 +77,18 @@ jobs:
           node tools/collect.js _site "http://localhost:8000$(python3 -c 'import os,urllib.parse;print(urllib.parse.urlparse(os.environ["ARTCRAFT_SITE"]).path.rstrip("/"))')" texts.json
           python3 -u tools/site.py translate --texts texts.json --out _site
       - name: Check desktop catalog and footer before publishing
+        if: ${{ !inputs.feed_only }}
         run: |
           python3 -m http.server 8001 --directory _site >/dev/null 2>&1 &
           sleep 2
           node tools/verify_site.js http://localhost:8001 _site
+      - uses: actions/cache/save@v4
+        if: ${{ !inputs.feed_only }}
+        with:
+          path: .cache/site-catalog
+          key: signed-upstream-site-catalog-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Keep new German texts
+        if: ${{ !inputs.feed_only }}
         run: |
           git config user.name "Labtoso"
           git config user.email "235880825+Labtoso@users.noreply.github.com"
@@ -82,12 +101,24 @@ jobs:
             done
           fi
       - name: Publish to gh-pages
+        env:
+          FEED_ONLY: ${{ inputs.feed_only }}
         run: |
           git fetch origin gh-pages || true
           git worktree add -B gh-pages _pages origin/gh-pages 2>/dev/null || git worktree add --orphan -b gh-pages _pages
-          find _pages -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
-          cp -a "_site/$(python3 -c 'import os,urllib.parse;print(urllib.parse.urlparse(os.environ["ARTCRAFT_SITE"]).path.strip("/"))')/." _pages/
+          dist="_site/$(python3 -c 'import os,urllib.parse;print(urllib.parse.urlparse(os.environ["ARTCRAFT_SITE"]).path.strip("/"))')"
+          if [ "$FEED_ONLY" = "true" ]; then
+            test -s _pages/index.html
+            mkdir -p _pages/Artcraft
+            cp "$dist/release_info.json" _pages/release_info.json
+            cp "$dist/Artcraft/release_info.json" _pages/Artcraft/release_info.json
+          else
+            find _pages -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+            cp -a "$dist/." _pages/
+          fi
           cd _pages
+          git config user.name "Labtoso"
+          git config user.email "235880825+Labtoso@users.noreply.github.com"
           git add -A
           if ! git diff --cached --quiet; then
             git commit -m "Website update $(date -u +%Y-%m-%d)"
@@ -95,6 +126,7 @@ jobs:
           fi
 
       - name: Custom domain and HTTPS
+        if: ${{ !inputs.feed_only }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

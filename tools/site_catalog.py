@@ -6,6 +6,7 @@ import re
 import subprocess
 import tempfile
 import tomllib
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -54,9 +55,40 @@ def verified_apps(catalog: bytes, signature: bytes) -> list[dict]:
     return entries
 
 
-def fetch_verified_apps() -> list[dict]:
+def fetch_verified_apps(captured: Path, cache: Path) -> list[dict]:
+    name = "launcher-catalog.toml"
+    signature_name = name + ".sig"
+
+    def read_pair(folder: Path) -> tuple[bytes, bytes]:
+        return (folder / name).read_bytes(), (folder / signature_name).read_bytes()
+
     def get(url: str, limit: int) -> bytes:
-        with urllib.request.urlopen(url, timeout=30) as response:
+        request = urllib.request.Request(url, headers={
+            "User-Agent": "Mozilla/5.0 (compatible; ArtCraftWebsiteMirror/1.0)",
+            "Accept": "application/toml, text/plain, application/octet-stream, */*",
+        })
+        with urllib.request.urlopen(request, timeout=30) as response:
             return response.read(limit + 1)
 
-    return verified_apps(get(CATALOG, MAX_CATALOG), get(CATALOG + ".sig", 256))
+    try:
+        pair = read_pair(captured)
+    except FileNotFoundError:
+        try:
+            pair = get(CATALOG, MAX_CATALOG), get(CATALOG + ".sig", 256)
+        except (urllib.error.URLError, TimeoutError) as upstream:
+            print(f"::warning title=Upstream catalog::Fetch failed ({upstream}); checking last signed pair")
+            try:
+                pair = read_pair(cache)
+            except FileNotFoundError as e:
+                raise RuntimeError("no previously verified catalog; keeping the live site") from e
+            return verified_apps(*pair)
+
+    # A bad live signature is an error, never a reason to publish unsigned metadata.
+    apps = verified_apps(*pair)
+    cache.mkdir(parents=True, exist_ok=True)
+    for filename, payload in zip((name, signature_name), pair):
+        target = cache / filename
+        temp = target.with_suffix(target.suffix + ".tmp")
+        temp.write_bytes(payload)
+        temp.replace(target)
+    return apps
