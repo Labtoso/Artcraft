@@ -6,7 +6,7 @@ const fs = require('fs');
 const path = require('path');
 
 const ORIGIN = 'https://getartcraft.com';
-const SKIP = /^\/(pricing|tutorials|news|faq|support)(\/|$)/i;
+const SKIP = /^\/(pricing|tutorials|news|faq|support|web|studio)(\/|$)/i;
 const MEDIA = /\.(mp4|webm|mov|m4v|zip|dmg|exe|msi)$/i;
 const START = ['/', '/apps/', '/download/', '/press-kit/'];
 
@@ -16,14 +16,17 @@ function fileFor(out, url, type) {
   if (u.pathname === '/_next/image') return null; // the mirror links the image itself
   if (/text\/html/.test(type) || p.endsWith('/')) p = p.replace(/\/?$/, '/') + 'index.html';
   if (u.search && !/text\/html/.test(type)) return null;
-  const f = path.join(out, p);
-  return f.startsWith(path.resolve(out)) || f.startsWith(out) ? f : null;
+  const base = path.resolve(out);
+  const f = path.resolve(base, '.' + p);
+  return f.startsWith(base + path.sep) ? f : null;
 }
 
 (async () => {
   const out = process.argv[2] || 'raw';
   fs.mkdirSync(out, { recursive: true });
-  const browser = await chromium.launch();
+  const options = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE
+    ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE } : {};
+  const browser = await chromium.launch(options);
   const saved = new Set();
   const queue = [...START], seen = new Set(START);
   for (const size of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
@@ -31,7 +34,7 @@ function fileFor(out, url, type) {
     ctx.on('response', async (res) => {
       try {
         const url = res.url();
-        if (!url.startsWith(ORIGIN) || res.request().method() !== 'GET' || res.status() !== 200) return;
+        if (new URL(url).origin !== ORIGIN || res.request().method() !== 'GET' || res.status() !== 200) return;
         if (MEDIA.test(new URL(url).pathname) || new URL(url).searchParams.has('_rsc')) return;
         const type = res.headers()['content-type'] || '';
         // pages as the server sent them (before scripts ran), only from the page loads
@@ -61,7 +64,7 @@ function fileFor(out, url, type) {
         if (pages === queue) {
           const links = await page.$$eval('a[href]', as => as.map(a => a.href));
           for (const l of links) {
-            if (!l.startsWith('https://getartcraft.com/')) continue;
+            if (new URL(l).origin !== ORIGIN) continue;
             const u = new URL(l); let q = u.pathname.replace(/\/?$/, '/');
             if (/\.\w{2,5}\/$/.test(q) || SKIP.test(q) || seen.has(q)) continue;
             seen.add(q); queue.push(q);

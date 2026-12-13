@@ -8,10 +8,15 @@ name: Website
 
 on:
   workflow_call:
+    inputs:
+      use_discovery:
+        description: Use the desktop release candidates from Update apps
+        type: boolean
+        default: false
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["tools/site.py", "tools/site_runtime.js", "tools/capture.js", "tools/collect.js", "site/**", ".github/workflows/site.yml"]
+    paths: ["tools/site.py", "tools/site_catalog.py", "tools/site_runtime.js", "tools/capture.js", "tools/collect.js", "tools/verify_site.js", "site/**", ".github/workflows/site.yml"]
 
 permissions:
   contents: write
@@ -42,11 +47,16 @@ jobs:
         with:
           node-version: "22"
       - run: npm install --no-save playwright@1.56.1 && npx playwright install --with-deps chromium
+      - uses: actions/download-artifact@v4
+        if: inputs.use_discovery
+        with:
+          name: discovered
+          path: build
       - name: Copy the original website
         timeout-minutes: 20
         run: node tools/capture.js raw
       - name: Debrand
-        run: python3 -u tools/site.py build --raw raw --out _site
+        run: python3 -u tools/site.py build --raw raw --out _site --upstream-catalog
       - name: German
         timeout-minutes: 25
         run: |
@@ -54,6 +64,11 @@ jobs:
           sleep 2
           node tools/collect.js _site "http://localhost:8000$(python3 -c 'import os,urllib.parse;print(urllib.parse.urlparse(os.environ["ARTCRAFT_SITE"]).path.rstrip("/"))')" texts.json
           python3 -u tools/site.py translate --texts texts.json --out _site
+      - name: Check desktop catalog and footer before publishing
+        run: |
+          python3 -m http.server 8001 --directory _site >/dev/null 2>&1 &
+          sleep 2
+          node tools/verify_site.js http://localhost:8001 _site
       - name: Keep new German texts
         run: |
           git config user.name "Labtoso"

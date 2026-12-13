@@ -22,7 +22,15 @@ on:
         default: false
   push:
     branches: [main]
-    paths: ["tools/**", "apps/*/debrand.toml", ".github/workflows/update.yml"]
+    paths:
+      - "tools/**"
+      - "!tools/site.py"
+      - "!tools/site_catalog.py"
+      - "!tools/site_runtime.js"
+      - "!tools/capture.js"
+      - "!tools/collect.js"
+      - "!tools/verify_site.js"
+      - "apps/*/debrand.toml"
 
 permissions:
   contents: write
@@ -405,9 +413,11 @@ jobs:
           gh issue create --assignee Labtoso --title "$title" --body "$body" || gh issue create --title "$title" --body "$body"
 
   site:
-    needs: [clock, publish]
+    needs: [clock, discover, publish]
     if: always() && needs.clock.outputs.go == 'true'
     uses: ./.github/workflows/site.yml
+    with:
+      use_discovery: ${{ needs.discover.result == 'success' }}
     permissions:
       contents: write
       issues: write

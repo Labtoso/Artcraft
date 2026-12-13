@@ -20,6 +20,7 @@ like the original. tools/capture.js saves it with every file a browser loads; th
 from __future__ import annotations
 
 import argparse
+import html
 import json
 import os
 import re
@@ -38,11 +39,13 @@ BASE = urllib.parse.urlparse(SITE).path.rstrip("/")  # "/Artcraft"
 UPSTREAM = os.environ.get("UPSTREAM", "storytold")
 ORIGINAL_GITHUB = f"https://github.com/{UPSTREAM}"
 ORIGIN = "https://getartcraft.com"
+IMPRESSUM = "https://labtoso.de/impressum"
+APP_ID = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36"
 MAX_ASSET = 90 * 1024 * 1024
 
 # pages that are only about the original's AI studio or its pricing
-SKIP_PATHS = re.compile(r"^/(pricing|tutorials|news|faq|support)(/|$)", re.I)
+SKIP_PATHS = re.compile(r"^/(pricing|tutorials|news|faq|support|web|studio)(/|$)", re.I)
 # the section index on the home page (drawn by the original's 3D script) without the studio parts
 JS_PATCHES = [
     (re.compile(r'\{id:"(?:studio|features|ownership|made-with|pricing)",label:"[^"]*"\},?'), ""),
@@ -75,6 +78,17 @@ footer .grid:has(>nav[data-ac-hide])>:first-child{grid-column:1/-1!important}
 .ac-tabs button[aria-pressed=true]{background:var(--invert-bg);color:var(--invert-fg)}
 .ac-pkg{min-width:18rem;padding:.55rem .75rem;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:.9rem}
 .ac-file{opacity:.6;font-size:11px}
+.ac-extra-app{display:flex;flex-direction:column;gap:.7rem;min-height:12rem;padding:1.75rem;background:var(--bg,#faf9f7);color:var(--ink,#181818)}
+.ac-extra-app:hover h3{text-decoration:underline}
+.ac-extra-app h3{font-size:clamp(1.5rem,3vw,2.25rem);line-height:1.1}
+.ac-extra-app small{font-family:monospace;text-transform:uppercase;letter-spacing:.08em}
+.ac-extra-app>span{margin-top:auto}
+.ac-extra-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1px;background:var(--line,#ddd)}
+.ac-app-page{box-sizing:border-box;max-width:80rem;margin:auto;padding:clamp(1.5rem,6vw,5rem);min-height:65vh;line-height:1.55}
+.ac-app-page h1{font-size:clamp(2rem,7vw,5rem);line-height:1.1;margin:.6em 0}
+.ac-app-page ul{padding-left:1.3rem;list-style:disc}
+.ac-app-page a,.ac-legal a{text-decoration:underline}
+.ac-legal{margin-top:1rem}
 html.ac-wait body{opacity:0!important}
 """
 
@@ -278,7 +292,23 @@ def translate_missing(missing: list[str]) -> dict:
 
 # ---- build ------------------------------------------------------------------------------------
 
-def runtime_config(state: dict) -> dict:
+def website_catalog(state: dict, discovered: list[dict]) -> dict:
+    """Only real desktop apps: successfully discovered release candidates and published builds."""
+    catalog = {}
+    for entry in [*discovered, *(dict(item, id=key) for key, item in state.items())]:
+        app_id = entry.get("id", "")
+        repo = entry.get("repo", app_id)
+        if not APP_ID.fullmatch(app_id) or app_id == "artcraft-launcher" or not APP_ID.fullmatch(repo.lower()):
+            continue
+        previous = catalog.get(app_id, {})
+        catalog[app_id] = {"name": entry.get("name") or previous.get("name") or app_id,
+                           "tagline": entry.get("tagline") or previous.get("tagline") or "",
+                           "source": entry.get("source") or previous.get("source") or f"{ORIGINAL_GITHUB}/{repo}",
+                           "kind": entry.get("kind") or previous.get("kind") or "official"}
+    return catalog
+
+
+def runtime_config(state: dict, catalog: dict | None = None) -> dict:
     apps = {}
     for app_id, s in state.items():
         apps[app_id] = {
@@ -294,6 +324,8 @@ def runtime_config(state: dict) -> dict:
         "repo": REPO_URL,
         "original": ORIGINAL_GITHUB,
         "apps": apps,
+        "catalog": catalog or {},
+        "impressum": IMPRESSUM,
         "known": known,
         "credits": CREDITS.format(orig=ORIGINAL_GITHUB, repo=REPO_URL, name=REPO),
     }
@@ -312,12 +344,13 @@ def head_block(config: dict) -> str:
 
 
 class Builder:
-    def __init__(self, raw: str, out: str):
+    def __init__(self, raw: str, out: str, discovered: list[dict] | None = None):
         self.raw = raw
         self.out = out
         self.dst = os.path.join(out, BASE.strip("/"))
         self.top = set()  # first path parts of the files we have: _next, images, ...
         self.state = load_state()
+        self.catalog = website_catalog(self.state, discovered or [])
 
     def files(self):
         for root, _, names in os.walk(self.raw):
@@ -433,6 +466,47 @@ class Builder:
         out.append(self.fix_paths(raw[plain:].decode("utf-8")))
         return "".join(out)
 
+    def write_app_fallbacks(self) -> int:
+        """A missing upstream page must not become a dead end or advertise a bogus installer."""
+        home = os.path.join(self.dst, "index.html")
+        if not os.path.isfile(home):
+            return 0
+        with open(home, encoding="utf-8") as fh:
+            template = fh.read()
+        styles = "".join(re.findall(r'<link\b[^>]*rel="stylesheet"[^>]*>', template, re.I))
+        html_tag = re.search(r'<html\b[^>]*>', template, re.I)
+        esc = html.escape
+        count = 0
+        for app_id, app in self.catalog.items():
+            dest = os.path.join(self.dst, "apps", app_id, "index.html")
+            if os.path.isfile(dest):
+                continue
+            state = self.state.get(app_id)
+            title = esc(app["name"])
+            description = esc(app["tagline"])
+            if state and state.get("assets"):
+                target = esc(f"{REPO_URL}/releases/tag/{state['tag']}")
+                downloads = f'<p><a href="{target}">Downloads · {esc(state["version"])}</a></p>'
+            elif app["kind"] == "community":
+                target = esc(app["source"] + "/releases")
+                downloads = f'<p>Community app. Not built or distributed by this fork.</p><p><a href="{target}">Original releases on GitHub</a></p>'
+            else:
+                downloads = "<p>No desktop build from this fork has been published yet.</p>"
+            text = (
+                f'<!doctype html>{html_tag[0] if html_tag else "<html lang=en>"}<head><meta charset="utf-8">'
+                f'<meta name="viewport" content="width=device-width, initial-scale=1"><title>{title} · ArtCraft</title>'
+                f'{styles}<style>{CSS}</style></head><body><main class="ac-app-page">'
+                f'<nav><a href="{BASE}/apps/">← All Crafting Apps</a></nav><h1>{title}</h1>'
+                f'<p>{description}</p>{downloads}<p><a href="{esc(app["source"])}">Original source on GitHub</a></p>'
+                f'</main><footer class="ac-app-page" style="min-height:auto">'
+                f'<a href="{esc(IMPRESSUM)}">Impressum</a></footer></body></html>'
+            )
+            os.makedirs(os.path.dirname(dest), exist_ok=True)
+            with open(dest, "w", encoding="utf-8") as fh:
+                fh.write(text)
+            count += 1
+        return count
+
     def build(self):
         self.fetch_missing_chunks()
         for rel, _ in self.files():
@@ -442,7 +516,7 @@ class Builder:
         pages = {rel.split("/")[0] for rel, _ in self.files() if rel.endswith("index.html") and "/" in rel}
         self.top = {t for t in self.top if t != "index.html" and t not in pages} | {"videos"}
         shutil.rmtree(self.dst, ignore_errors=True)
-        head = head_block(runtime_config(self.state))
+        head = head_block(runtime_config(self.state, self.catalog))
         pages = 0
         for rel, full in self.files():
             if rel.endswith("index.html") and SKIP_PATHS.match("/" + rel):
@@ -465,6 +539,7 @@ class Builder:
                     fh.write(text)
             else:
                 shutil.copyfile(full, target)
+        pages += self.write_app_fallbacks()
         home = os.path.join(self.dst, "index.html")
         if os.path.exists(home):
             shutil.copyfile(home, os.path.join(self.dst, "404.html"))
@@ -507,6 +582,8 @@ def main() -> int:
     b = sub.add_parser("build")
     b.add_argument("--raw", required=True)
     b.add_argument("--out", default=os.path.join(ROOT, "_site"))
+    b.add_argument("--discovered", default="build/discovered.json")
+    b.add_argument("--upstream-catalog", action="store_true", help="include the verified upstream desktop catalog")
     t = sub.add_parser("translate")
     t.add_argument("--texts", required=True)
     t.add_argument("--out", default=os.path.join(ROOT, "_site"))
@@ -514,10 +591,20 @@ def main() -> int:
     dst = os.path.join(args.out, BASE.strip("/"))
 
     if args.cmd == "build":
-        if not os.path.exists(os.path.join(args.raw, "index.html")):
-            print("the capture has no home page; keeping the previous website", file=sys.stderr)
+        required = ("index.html", "apps/index.html", "download/index.html")
+        missing = [page for page in required if not os.path.isfile(os.path.join(args.raw, page))]
+        if missing:
+            print(f"incomplete upstream capture ({', '.join(missing)}); keeping the previous website", file=sys.stderr)
             return 1
-        pages = Builder(args.raw, args.out).build()
+        discovered = []
+        if os.path.isfile(args.discovered):
+            with open(args.discovered, encoding="utf-8") as fh:
+                discovered = json.load(fh)
+        if args.upstream_catalog:
+            from site_catalog import fetch_verified_apps
+            # Keep metadata from the canonical catalog when discovery has fewer details.
+            discovered += fetch_verified_apps()
+        pages = Builder(args.raw, args.out, discovered).build()
         print(f"::notice title=Website::{pages} pages")
         return 0
 

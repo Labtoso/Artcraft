@@ -66,7 +66,7 @@
   // a download we don't build (ARM, Flatpak ...): null
   function mapDownload(repo, tag, name) {
     var app = C.apps[appFor(repo)];
-    if (!app) return C.repo + '/releases/tag/suite';
+    if (!app) return null;
     var ver = tag.replace(/^v/i, '');
     var want = name.split(ver).join(app.version);
     if (app.assets[want]) return app.assets[want];
@@ -74,11 +74,11 @@
   }
   function fallbackDownload(repo, name) {
     var app = C.apps[appFor(repo)];
-    if (!app) return C.repo + '/releases/tag/suite';
+    if (!app) return null;
     var os = kindOf(name), names = Object.keys(app.assets);
     var pick = os === 'linux' ? /\.AppImage$/ : os === 'windows' ? /x64\.msi$|\.msi$/ : os === 'mac' ? /macos-universal\.dmg$/ : null;
     for (var i = 0; pick && i < names.length; i++) if (pick.test(names[i])) return app.assets[names[i]];
-    return app.release;
+    return pick ? null : app.release;
   }
   function mapGitHub(href) {
     var m = GH.exec(href);
@@ -94,8 +94,8 @@
   }
 
   // ---- what goes ---------------------------------------------------------------------------
-  var GONE_LINK = /app\.getartcraft\.com|discord\.(gg|com)|bsky\.app|bluesky|twitter\.com|\/\/(www\.)?x\.com\/|linkedin\.com|instagram\.com|tiktok\.com|youtube\.com\/@|reddit\.com\/(submit|r\/)|facebook\.com\/sharer|t\.me\/share|^mailto:|^tel:/i;
-  var GONE_PAGE = /^\/(pricing|tutorials|news|faq|support)(\/|$)/i;
+  var GONE_LINK = /(?:app|web|studio)\.getartcraft\.com|discord:|discord(?:app)?\.(gg|com|net)|bsky\.app|bluesky|twitter\.com|\/\/(www\.)?x\.com\/|linkedin\.com|instagram\.com|tiktok\.com|youtube\.com\/@|reddit\.com\/(submit|r\/)|facebook\.com\/sharer|t\.me\/share|^mailto:|^tel:/i;
+  var GONE_PAGE = /^\/(pricing|tutorials|news|faq|support|web|studio)(\/|$)/i;
   var GONE_LABEL = /^(artcraft studio|community|pricing)$/i;
   function hide(el) { if (el && !el.hasAttribute('data-ac-hide')) el.setAttribute('data-ac-hide', ''); }
   // the smallest wrapper of a link that holds nothing else (list item, card)
@@ -131,7 +131,7 @@
     var out = href;
     if (href.charAt(0) === '/' && href.charAt(1) !== '/') {
       var path = href.split(/[?#]/)[0];
-      if (GONE_PAGE.test(path)) { hide(linkBox(a)); return; }
+      if (GONE_PAGE.test(path) || (path.indexOf(BASE + '/') === 0 && GONE_PAGE.test(path.slice(BASE.length)))) { hide(linkBox(a)); return; }
       out = fixUrl(href);
     } else if (GONE_LINK.test(href)) {
       hide(linkBox(a)); return;
@@ -145,6 +145,7 @@
         if (a.closest('li')) { hide(a.closest('li')); return; }
         var m = GH.exec(href);
         out = fallbackDownload(m[1], href.split('/').pop());
+        if (!out) { hide(linkBox(a)); return; }
       }
       if (a.hasAttribute('download')) a.setAttribute('download', out.split('/').pop());
     }
@@ -160,8 +161,14 @@
       var box = p.closest('nav') || p.closest('article');
       if (box && !box.querySelector('a[href*="/apps"]')) hide(box);
     });
-    root.querySelectorAll('p').forEach(function (p) {
-      if (/^\s*Looking for ArtCraft Studio\?/.test(p.textContent)) hide(p);
+    root.querySelectorAll('p,h2,h3').forEach(function (el) {
+      if (own(el)) return;
+      var t = el.textContent.replace(/\s+/g, ' ').trim();
+      if (/^(also in your browser|use on (the )?web|launch web app)$/i.test(t)) {
+        hide(el.closest('article,li') || el.parentElement || el);
+      } else if (/Discord\b|Looking for (ArtCraft Studio|AI images and video)\b/i.test(t)) {
+        hide(el);
+      }
     });
   }
 
@@ -444,7 +451,52 @@
     box.setAttribute('data-ac-own', 'credits');
     box.className = 'mx-auto max-w-[1280px] border-x border-b border-line px-6 py-6 md:px-10 text-sm leading-relaxed text-muted';
     box.innerHTML = C.credits;
+    var legal = document.createElement('p');
+    legal.className = 'ac-legal';
+    var link = document.createElement('a');
+    link.href = C.impressum;
+    link.textContent = 'Impressum';
+    legal.appendChild(link);
+    box.appendChild(legal);
     footer.appendChild(box);
+  }
+
+  // Keep the original cards; append only apps the original site does not list yet.
+  function addCatalogApps() {
+    if (PAGE !== '/' && PAGE !== '/apps/') return;
+    if (document.querySelector('[data-ac-own="app-card"]')) return;
+    var lineup = document.getElementById('lineup');
+    if (!lineup) return;
+    var cards = Array.from(lineup.querySelectorAll('a[href]')).filter(function (a) {
+      return !!a.pathname.match(/\/apps\/[^/]+\/?$/);
+    });
+    var listed = new Set(cards.map(function (a) { return a.pathname.replace(/\/$/, '').split('/').pop(); }));
+    var missing = Object.keys(C.catalog).filter(function (id) { return !listed.has(id); });
+    if (!missing.length) return;
+    var grid = cards.length && cards[0].parentElement;
+    if (!grid) {
+      grid = document.createElement('div');
+      grid.className = 'ac-extra-grid';
+      lineup.appendChild(grid);
+    }
+    missing.forEach(function (id) {
+      var app = C.catalog[id], build = C.apps[id];
+      var a = document.createElement('a');
+      a.href = BASE + '/apps/' + id + '/';
+      a.className = 'ac-extra-app';
+      a.setAttribute('data-ac-own', 'app-card');
+      var badge = document.createElement('small');
+      badge.textContent = build && Object.keys(build.assets).length ? 'Desktop downloads' :
+        app.kind === 'community' ? 'Community app · Original releases' : 'Build not yet available';
+      var title = document.createElement('h3');
+      title.textContent = app.name;
+      var description = document.createElement('p');
+      description.textContent = app.tagline;
+      var cta = document.createElement('span');
+      cta.textContent = 'Explore ' + app.name + ' →';
+      a.append(badge, title, description, cta);
+      grid.appendChild(a);
+    });
   }
 
   // ---- German ------------------------------------------------------------------------------
@@ -629,7 +681,7 @@
         }
         m.addedNodes.forEach(function (n) { if (n.nodeType === 1) scan(n); });
       });
-      if (ready) { headerButton(); addOriginalLink(); langSwitch(); addCredits(); }
+      if (ready) { headerButton(); addOriginalLink(); langSwitch(); addCredits(); addCatalogApps(); }
     } finally { busy = false; }
   });
   mo.observe(html, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['href'] });
@@ -648,6 +700,7 @@
       addOriginalLink();
       langSwitch();
       addCredits();
+      addCatalogApps();
       html.classList.add('ac-ready');
     } finally { busy = false; }
     setLang(lang);
