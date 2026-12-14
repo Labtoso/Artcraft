@@ -457,6 +457,13 @@
     link.href = C.impressum;
     link.textContent = 'Impressum';
     legal.appendChild(link);
+    if (C.datenschutz) {
+      legal.appendChild(document.createTextNode(' · '));
+      var privacy = document.createElement('a');
+      privacy.href = C.datenschutz;
+      privacy.textContent = 'Datenschutz';
+      legal.appendChild(privacy);
+    }
     box.appendChild(legal);
     footer.appendChild(box);
   }

@@ -41,6 +41,7 @@ UPSTREAM = os.environ.get("UPSTREAM", "storytold")
 ORIGINAL_GITHUB = f"https://github.com/{UPSTREAM}"
 ORIGIN = "https://getartcraft.com"
 IMPRESSUM = "https://labtoso.de/impressum"
+DATENSCHUTZ = "https://labtoso.de/datenschutz"
 APP_ID = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36"
 MAX_ASSET = 90 * 1024 * 1024
@@ -327,6 +328,7 @@ def runtime_config(state: dict, catalog: dict | None = None) -> dict:
         "apps": apps,
         "catalog": catalog or {},
         "impressum": IMPRESSUM,
+        "datenschutz": DATENSCHUTZ,
         "known": known,
         "credits": CREDITS.format(orig=ORIGINAL_GITHUB, repo=REPO_URL, name=REPO),
     }
@@ -500,7 +502,7 @@ class Builder:
                 f'<nav><a href="{BASE}/apps/">← All Crafting Apps</a></nav><h1>{title}</h1>'
                 f'<p>{description}</p>{downloads}<p><a href="{esc(app["source"])}">Original source on GitHub</a></p>'
                 f'</main><footer class="ac-app-page" style="min-height:auto">'
-                f'<a href="{esc(IMPRESSUM)}">Impressum</a></footer></body></html>'
+                f'<a href="{esc(IMPRESSUM)}">Impressum</a> · <a href="{esc(DATENSCHUTZ)}">Datenschutz</a></footer></body></html>'
             )
             os.makedirs(os.path.dirname(dest), exist_ok=True)
             with open(dest, "w", encoding="utf-8") as fh:
