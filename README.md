@@ -35,6 +35,7 @@ The original apps have buttons and links to Discord and social networks in many 
 | [EffectCraft](apps/effectcraft/README.md) | Motion graphics and VFX | [0.23.1](https://github.com/Labtoso/Artcraft/releases/tag/effectcraft-v0.23.1) | [Original](https://github.com/storytold/effectcraft) |
 | [FigCraft](apps/figcraft/README.md) | Interface design | [0.17.0](https://github.com/Labtoso/Artcraft/releases/tag/figcraft-v0.17.0) | [Original](https://github.com/storytold/figcraft) |
 | [FilmCraft](apps/filmcraft/README.md) | Video editing | [0.19.0](https://github.com/Labtoso/Artcraft/releases/tag/filmcraft-v0.19.0) | [Original](https://github.com/storytold/filmcraft) |
+| [FontCraft](apps/fontcraft/README.md) | Cross-platform font manager for the Craft Apps. | [0.1.0](https://github.com/Labtoso/Artcraft/releases/tag/fontcraft-v0.1.0) | [Original](https://github.com/storytold/fontcraft) |
 | [GridCraft](apps/gridcraft/README.md) | Spreadsheets | [0.20.0](https://github.com/Labtoso/Artcraft/releases/tag/gridcraft-v0.20.0) | [Original](https://github.com/storytold/gridcraft) |
 | [LightCraft](apps/lightcraft/README.md) | Photo library and raw developer | [0.22.0](https://github.com/Labtoso/Artcraft/releases/tag/lightcraft-v0.22.0) | [Original](https://github.com/storytold/lightcraft) |
 | [MaterialCraft](apps/materialcraft/README.md) | Procedural material design | [0.3.0](https://github.com/Labtoso/Artcraft/releases/tag/materialcraft-v0.3.0) | [Original](https://github.com/storytold/materialcraft) |

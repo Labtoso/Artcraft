@@ -1204,5 +1204,66 @@
         "download_url": "https://github.com/Labtoso/Artcraft/releases/download/v0.3.0/anicraft-cli-0.3.0-macos-universal.zip"
       }
     ]
+  },
+  "fontcraft": {
+    "name": "FontCraft",
+    "tagline": "Cross-platform font manager for the Craft Apps.",
+    "repo": "fontcraft",
+    "upstream_tag": "v0.1.0",
+    "version": "0.1.0",
+    "tag": "fontcraft-v0.1.0",
+    "debrand_rev": "4",
+    "published_at": "2026-12-18T04:41:29Z",
+    "notes": "## Added\n- FontCraft 0.1.0, built from the original release [v0.1.0](https://github.com/storytold/fontcraft/releases/tag/v0.1.0) without community links (Discord, social networks).\n\n## Fixed\n- Everything the original v0.1.0 fixed, see its release notes below.\n\n## Install\n- Easiest: install the **ArtCraft Launcher** from the [suite release](https://github.com/Labtoso/Artcraft/releases/tag/suite); it installs and updates every app.\n- Or download the file for your system below: `windows-x64.msi` (installer) or `windows-x64.zip` (portable) for Windows, `.AppImage`, `.deb`, `.rpm` or `.tar.gz` for Linux, `macos-universal.dmg` for macOS (Apple silicon and Intel). Checksums are in `SHA256SUMS`.\n- macOS: the apps are not notarized by Apple. After the first start, open *System Settings → Privacy & Security* and click *Open Anyway* (or run `xattr -dr com.apple.quarantine /Applications/<App>.app`).\n\n---\n\n### Original release notes\n\nFontCraft is the Craft App Suite's font manager. It keeps a library of your font folders, turns fonts on and off without installing them, previews and compares them, and installs free fonts from the Google Fonts and Noto collections. It builds on the original FontCraft by @bornmedia.\n\nThis is the first release.\n\n## Library\n\n- Add font folders with the picker or by dropping them on the window. Folders are watched, so changes appear without a restart, and a folder that goes offline keeps its fonts listed until it returns.\n- Installed system fonts and fonts from the suite's font store appear beside your folders, each with its source.\n- WOFF and WOFF2 files are listed, previewed and activated like any other font.\n- Large font files, such as CJK collections, preview from a cut of the face.\n- List and tile views. Each family is drawn in its own face, with a sample that follows the scripts it covers.\n- Search finds names, styles, designers, foundries and tags in any script, and also lists matching collections, tags, smart filters and folders.\n- Sort by name, recently added or number of styles.\n- A filter column with source, status, category, language and properties, plus ranges for weight, width, x-height and contrast. Active filters show as chips with Clear All.\n- Fonts that can't draw the sample text are hidden or dimmed, and missing letters are marked rather than drawn in another font.\n- Optional: list each style on its own instead of grouping styles into families.\n- Rescan Folders (Ctrl/Cmd+R, F5) shows its progress, and a moved or renamed font stays in the library.\n\n## Collections, tags and smart filters\n\n- Collections and tags, each with its own colour, shown on sidebar dots and row chips.\n- Automatic tags for weight, width, contrast, x-height, italic, variable, class, monospace, colour and script.\n- Favourites.\n- Smart filters: save a search, or build rules in the editor.\n- Drop families onto a collection or tag to add them.\n\n## Activation\n\n- Turn a family or a single style on or off without installing it: from a row, a card, the details pane, the keyboard (Space), or a whole collection, tag or folder from its sidebar dot.\n- Asks before activating more than 50 fonts at once.\n- Clashes with system fonts are blocked, and other clashes ask what to do. Damaged files are refused, with the reason in plain words.\n- An interrupted change is finished at the next start. A second window opens read-only.\n- Optional: deactivate everything on quit. `fontcraft --deactivate-all` does it without a window.\n- Start at sign-in on macOS, Windows and Linux.\n\n## Details and previews\n\n- A details pane with Styles, Waterfall, Test, Features, Glyphs, Variable and Info tabs. Widen Details gives it the whole window.\n- Features: every OpenType feature by its plain name, shown with and without it, and Copy CSS.\n- Variable: axis sliders, named instances and CSS.\n- Glyphs: every character grouped by Unicode block, searchable by character, code point or Unicode name. Copy a glyph as a character, code point, HTML entity or name.\n- A sample bar for your own text, with preset samples (pangrams, alphabets, numerals, right-to-left samples), size, alignment and inverted colours.\n- Compare two to six families side by side, with shared text, size and features.\n\n## Files\n\n- Import Fonts and drag-and-drop copy fonts into your import folder and can add them to a collection or tag. Asks once per batch about fonts already in the library.\n- Copies of a font in several files are flagged. Pick the copy to use, or delete the extras in Settings › Duplicates. The last copy is never deleted.\n- Move to Trash with Undo.\n- Export a collection's fonts and licences to a folder or as a WOFF2 web font kit, and copy `@font-face` CSS.\n- Print a specimen or glyph sheets, or save them as PDF.\n- Clean Font Caches clears the font caches of common design and office programs.\n- Show in Folder.\n\n## Google Fonts and Noto\n\n- Browse, search and filter the Google Fonts and Noto collections inside the app, and install fonts into the suite's font store. Downloads can be turned off in Settings › Online.\n- The Language filter is a searchable list of every language.\n\n## Settings and interface\n\n- Settings for appearance, library, font list, import, activation, online and start-up.\n- The suite's themes, with Graphite as the default.\n- Menus for every action, native on macOS. Help › Keyboard Shortcuts (F1) lists every key.\n- Works by keyboard, and announces changes to screen readers.\n- Interface in English, Arabic, Chinese (Simplified and Traditional), French, German, Hebrew, Hindi, Japanese and Portuguese (Brazil), with right-to-left layout for Arabic and Hebrew. Pick the language in Settings or follow the system.\n\n## Downloads\n\n- **macOS** (Apple silicon and Intel): `fontcraft-0.1.0-macos-universal.dmg`, signed and notarized.\n- **Windows** (x64 and ARM64): `.msi` installer or portable `.zip`, signed.\n- **Linux** (x86_64 and aarch64): AppImage, `.deb`, `.rpm`, Flatpak and `.tar.gz`. These are not signed yet.\n- **FreeBSD** (x86_64 and aarch64): `.pkg` and `.tar.gz`.\n\nCheck a download against `SHA256SUMS.txt`.\n\n## Contributors\n\nThank you to everyone who worked on this release:\n\n- @bornmedia\n- @aiongg\n- @dylanmtaylor\n- @echelon\n- @hrb9\n- @MarekSpodBiedry\n- @RealThanhNguyxn\n",
+    "assets": [
+      {
+        "name": "fontcraft-0.1.0-linux-x86_64.AppImage",
+        "size_bytes": 40520184,
+        "sha256": "dcbd099829343b206988bad0d11975c653b787f012b98aef9b6be3c12d92bf6f",
+        "download_url": "https://github.com/Labtoso/Artcraft/releases/download/v0.1.0/fontcraft-0.1.0-linux-x86_64.AppImage"
+      },
+      {
+        "name": "fontcraft-0.1.0-linux-x86_64.AppImage.zsync",
+        "size_bytes": 138747,
+        "sha256": "0d4783e33812a7a5d5005a4ff7da4056cf2cee29488f362779f5d812fc3e994e",
+        "download_url": "https://github.com/Labtoso/Artcraft/releases/download/v0.1.0/fontcraft-0.1.0-linux-x86_64.AppImage.zsync"
+      },
+      {
+        "name": "fontcraft-0.1.0-linux-x86_64.deb",
+        "size_bytes": 44431010,
+        "sha256": "90b3e81c503913638622a8f6a1e2dec6cb8519bc473d24a3d6f9d39e4a708d21",
+        "download_url": "https://github.com/Labtoso/Artcraft/releases/download/v0.1.0/fontcraft-0.1.0-linux-x86_64.deb"
+      },
+      {
+        "name": "fontcraft-0.1.0-linux-x86_64.rpm",
+        "size_bytes": 45664942,
+        "sha256": "929f86de1aaa4d789662582bda1db2c623ca5e3a4b703e48227d376a5b586d8d",
+        "download_url": "https://github.com/Labtoso/Artcraft/releases/download/v0.1.0/fontcraft-0.1.0-linux-x86_64.rpm"
+      },
+      {
+        "name": "fontcraft-0.1.0-linux-x86_64.tar.gz",
+        "size_bytes": 43552502,
+        "sha256": "7e7e4a925a3c34d30c631ff69acf7c832203f626d2bd41ae012092f7e77660b6",
+        "download_url": "https://github.com/Labtoso/Artcraft/releases/download/v0.1.0/fontcraft-0.1.0-linux-x86_64.tar.gz"
+      },
+      {
+        "name": "fontcraft-0.1.0-macos-universal.dmg",
+        "size_bytes": 83602094,
+        "sha256": "2b06177afe9bf9b39d8039a4e2e5482b30de5dfe52f198e40d972a33a1b02903",
+        "download_url": "https://github.com/Labtoso/Artcraft/releases/download/v0.1.0/fontcraft-0.1.0-macos-universal.dmg"
+      },
+      {
+        "name": "fontcraft-0.1.0-windows-x64-portable.zip",
+        "size_bytes": 44110220,
+        "sha256": "70dcbdcdc6e1807a83505168ddb5a80bf5c9c2776bf4a1ed4f9101b4afab98f9",
+        "download_url": "https://github.com/Labtoso/Artcraft/releases/download/v0.1.0/fontcraft-0.1.0-windows-x64-portable.zip"
+      },
+      {
+        "name": "fontcraft-0.1.0-windows-x64.msi",
+        "size_bytes": 32542720,
+        "sha256": "de2f520a52b6b681b265a41b1debad322ab7e00453a601c33113d14d3ffcad3b",
+        "download_url": "https://github.com/Labtoso/Artcraft/releases/download/v0.1.0/fontcraft-0.1.0-windows-x64.msi"
+      }
+    ]
   }
 }
