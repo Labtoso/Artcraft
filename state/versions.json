@@ -1274,7 +1274,7 @@
     "version": "0.1.0",
     "tag": "stencilcraft-v0.1.0",
     "debrand_rev": "4",
-    "published_at": "2026-12-23T05:12:47Z",
+    "published_at": "2026-12-23T06:45:19Z",
     "notes": "## Added\n- StencilCraft 0.1.0, built from the original release [v0.1.0](https://github.com/storytold/stencilcraft/releases/tag/v0.1.0) without community links (Discord, social networks).\n\n## Fixed\n- Everything the original v0.1.0 fixed, see its release notes below.\n\n## Install\n- Easiest: install the **ArtCraft Launcher** from the [suite release](https://github.com/Labtoso/Artcraft/releases/tag/suite); it installs and updates every app.\n- Or download the file for your system below: `windows-x64.msi` (installer) or `windows-x64.zip` (portable) for Windows, `.AppImage`, `.deb`, `.rpm` or `.tar.gz` for Linux, `macos-universal.dmg` for macOS (Apple silicon and Intel). Checksums are in `SHA256SUMS`.\n- macOS: the apps are not notarized by Apple. After the first start, open *System Settings → Privacy & Security* and click *Open Anyway* (or run `xattr -dr com.apple.quarantine /Applications/<App>.app`).\n\n---\n\n### Original release notes\n\n## What's Changed\n* fix(packaging): honor FreeBSD cross-build target by @dylanmtaylor in https://github.com/storytold/stencilcraft/pull/267\n* Separate decoded document loading from the desktop file path by @dylanmtaylor in https://github.com/storytold/stencilcraft/pull/272\n* Show project contributors in the app by @dylanmtaylor in https://github.com/storytold/stencilcraft/pull/278\n* fix: 0.1.0 release blockers (VectorCraft MSI/DMG identity, dangling operation members, portable mode) by @dylanmtaylor in https://github.com/storytold/stencilcraft/pull/281\n\n\n**Full Changelog**: https://github.com/storytold/stencilcraft/compare/v0.1.0-nightly.20261212.48953542615.1.gde655a65dd66...v0.1.0\n",
     "assets": [
       {
@@ -1308,6 +1308,12 @@
         "download_url": "https://github.com/Labtoso/Artcraft/releases/download/v0.1.0/stencilcraft-0.1.0-linux-x86_64.tar.gz"
       },
       {
+        "name": "stencilcraft-0.1.0-macos-universal.dmg",
+        "size_bytes": 185627156,
+        "sha256": "4cfbba4ee276e4099a5e0539b443f8353b65b4c221d105052799a856c306a8b1",
+        "download_url": "https://github.com/Labtoso/Artcraft/releases/download/v0.1.0/stencilcraft-0.1.0-macos-universal.dmg"
+      },
+      {
         "name": "stencilcraft-0.1.0-windows-x64-portable.zip",
         "size_bytes": 159657456,
         "sha256": "7d1f796ff6d16524a2b7a2c1d631b17b1fcdcf69a2dde595706d8123d88f1885",
@@ -1318,6 +1324,12 @@
         "size_bytes": 127909888,
         "sha256": "5536a3dd845b04c73a1902693bd8670cb6177e8246d6117bfcee35ca354bf286",
         "download_url": "https://github.com/Labtoso/Artcraft/releases/download/v0.1.0/stencilcraft-0.1.0-windows-x64.msi"
+      },
+      {
+        "name": "stencilcraft-cli-0.1.0-macos-universal.zip",
+        "size_bytes": 131233149,
+        "sha256": "a64b10b9bb433be5452760658b33e998cf9f058e16c705ba287eb62cdc0590f2",
+        "download_url": "https://github.com/Labtoso/Artcraft/releases/download/v0.1.0/stencilcraft-cli-0.1.0-macos-universal.zip"
       }
     ]
   }

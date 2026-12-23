@@ -20,7 +20,9 @@ The same code as the original v0.1.0, only without the Discord and social media 
 - [stencilcraft-0.1.0-linux-x86_64.deb](https://github.com/Labtoso/Artcraft/releases/download/v0.1.0/stencilcraft-0.1.0-linux-x86_64.deb)
 - [stencilcraft-0.1.0-linux-x86_64.rpm](https://github.com/Labtoso/Artcraft/releases/download/v0.1.0/stencilcraft-0.1.0-linux-x86_64.rpm)
 - [stencilcraft-0.1.0-linux-x86_64.tar.gz](https://github.com/Labtoso/Artcraft/releases/download/v0.1.0/stencilcraft-0.1.0-linux-x86_64.tar.gz)
+- [stencilcraft-0.1.0-macos-universal.dmg](https://github.com/Labtoso/Artcraft/releases/download/v0.1.0/stencilcraft-0.1.0-macos-universal.dmg)
 - [stencilcraft-0.1.0-windows-x64-portable.zip](https://github.com/Labtoso/Artcraft/releases/download/v0.1.0/stencilcraft-0.1.0-windows-x64-portable.zip)
 - [stencilcraft-0.1.0-windows-x64.msi](https://github.com/Labtoso/Artcraft/releases/download/v0.1.0/stencilcraft-0.1.0-windows-x64.msi)
+- [stencilcraft-cli-0.1.0-macos-universal.zip](https://github.com/Labtoso/Artcraft/releases/download/v0.1.0/stencilcraft-cli-0.1.0-macos-universal.zip)
 
 The easiest way to install it is the [ArtCraft Launcher](../artcraft-launcher/README.md).
