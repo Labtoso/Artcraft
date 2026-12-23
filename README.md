@@ -42,6 +42,7 @@ The original apps have buttons and links to Discord and social networks in many 
 | [PdfCraft](apps/pdfcraft/README.md) | PDF workbench | [0.23.2](https://github.com/Labtoso/Artcraft/releases/tag/pdfcraft-v0.23.2) | [Original](https://github.com/storytold/pdfcraft) |
 | [PhotoCraft](apps/photocraft/README.md) | Image editing | [0.22.0](https://github.com/Labtoso/Artcraft/releases/tag/photocraft-v0.22.0) | [Original](https://github.com/storytold/photocraft) |
 | [SoundCraft](apps/soundcraft/README.md) | Digital audio workstation | [0.21.0](https://github.com/Labtoso/Artcraft/releases/tag/soundcraft-v0.21.0) | [Original](https://github.com/storytold/soundcraft) |
+| [StencilCraft](apps/stencilcraft/README.md) | Cutting prep tool. This is in very early development and is not yet ready for users yet. | [0.1.0](https://github.com/Labtoso/Artcraft/releases/tag/stencilcraft-v0.1.0) | [Original](https://github.com/storytold/stencilcraft) |
 | [TextureCraft](apps/texturecraft/README.md) | 3D texture painting | [0.5.0](https://github.com/Labtoso/Artcraft/releases/tag/texturecraft-v0.5.0) | [Original](https://github.com/storytold/texturecraft) |
 | [VectorCraft](apps/vectorcraft/README.md) | Vector illustration | [0.27.0](https://github.com/Labtoso/Artcraft/releases/tag/vectorcraft-v0.27.0) | [Original](https://github.com/storytold/vectorcraft) |
 | [WordCraft](apps/wordcraft/README.md) | Word processing | [0.21.0](https://github.com/Labtoso/Artcraft/releases/tag/wordcraft-v0.21.0) | [Original](https://github.com/storytold/wordcraft) |
