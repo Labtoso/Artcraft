@@ -20,6 +20,7 @@ The same code as the original v0.2.0, only without the Discord and social media 
 - [fontcraft-0.2.0-linux-x86_64.deb](https://github.com/Labtoso/Artcraft/releases/download/v0.2.0/fontcraft-0.2.0-linux-x86_64.deb)
 - [fontcraft-0.2.0-linux-x86_64.rpm](https://github.com/Labtoso/Artcraft/releases/download/v0.2.0/fontcraft-0.2.0-linux-x86_64.rpm)
 - [fontcraft-0.2.0-linux-x86_64.tar.gz](https://github.com/Labtoso/Artcraft/releases/download/v0.2.0/fontcraft-0.2.0-linux-x86_64.tar.gz)
+- [fontcraft-0.2.0-macos-universal.dmg](https://github.com/Labtoso/Artcraft/releases/download/v0.2.0/fontcraft-0.2.0-macos-universal.dmg)
 - [fontcraft-0.2.0-windows-x64-portable.zip](https://github.com/Labtoso/Artcraft/releases/download/v0.2.0/fontcraft-0.2.0-windows-x64-portable.zip)
 - [fontcraft-0.2.0-windows-x64.msi](https://github.com/Labtoso/Artcraft/releases/download/v0.2.0/fontcraft-0.2.0-windows-x64.msi)
 
