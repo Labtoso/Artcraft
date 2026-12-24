@@ -35,17 +35,17 @@ The original apps have buttons and links to Discord and social networks in many 
 | [EffectCraft](apps/effectcraft/README.md) | Motion graphics and VFX | [0.23.1](https://github.com/Labtoso/Artcraft/releases/tag/effectcraft-v0.23.1) | [Original](https://github.com/storytold/effectcraft) |
 | [FigCraft](apps/figcraft/README.md) | Interface design | [0.17.0](https://github.com/Labtoso/Artcraft/releases/tag/figcraft-v0.17.0) | [Original](https://github.com/storytold/figcraft) |
 | [FilmCraft](apps/filmcraft/README.md) | Video editing | [0.19.0](https://github.com/Labtoso/Artcraft/releases/tag/filmcraft-v0.19.0) | [Original](https://github.com/storytold/filmcraft) |
-| [FontCraft](apps/fontcraft/README.md) | Cross-platform font manager for the Craft Apps. | [0.1.0](https://github.com/Labtoso/Artcraft/releases/tag/fontcraft-v0.1.0) | [Original](https://github.com/storytold/fontcraft) |
+| [FontCraft](apps/fontcraft/README.md) | Cross-platform font manager for the Craft Apps. | [0.2.0](https://github.com/Labtoso/Artcraft/releases/tag/fontcraft-v0.2.0) | [Original](https://github.com/storytold/fontcraft) |
 | [GridCraft](apps/gridcraft/README.md) | Spreadsheets | [0.20.0](https://github.com/Labtoso/Artcraft/releases/tag/gridcraft-v0.20.0) | [Original](https://github.com/storytold/gridcraft) |
 | [LightCraft](apps/lightcraft/README.md) | Photo library and raw developer | [0.22.0](https://github.com/Labtoso/Artcraft/releases/tag/lightcraft-v0.22.0) | [Original](https://github.com/storytold/lightcraft) |
 | [MaterialCraft](apps/materialcraft/README.md) | Procedural material design | [0.3.0](https://github.com/Labtoso/Artcraft/releases/tag/materialcraft-v0.3.0) | [Original](https://github.com/storytold/materialcraft) |
 | [PdfCraft](apps/pdfcraft/README.md) | PDF workbench | [0.23.2](https://github.com/Labtoso/Artcraft/releases/tag/pdfcraft-v0.23.2) | [Original](https://github.com/storytold/pdfcraft) |
 | [PhotoCraft](apps/photocraft/README.md) | Image editing | [0.22.0](https://github.com/Labtoso/Artcraft/releases/tag/photocraft-v0.22.0) | [Original](https://github.com/storytold/photocraft) |
 | [SoundCraft](apps/soundcraft/README.md) | Digital audio workstation | [0.21.0](https://github.com/Labtoso/Artcraft/releases/tag/soundcraft-v0.21.0) | [Original](https://github.com/storytold/soundcraft) |
-| [StencilCraft](apps/stencilcraft/README.md) | Cutting prep tool. This is in very early development and is not yet ready for users yet. | [0.1.0](https://github.com/Labtoso/Artcraft/releases/tag/stencilcraft-v0.1.0) | [Original](https://github.com/storytold/stencilcraft) |
+| [StencilCraft](apps/stencilcraft/README.md) | Cutting prep tool. This is in very early development and is not yet ready for users yet. | [0.1.1](https://github.com/Labtoso/Artcraft/releases/tag/stencilcraft-v0.1.1) | [Original](https://github.com/storytold/stencilcraft) |
 | [TextureCraft](apps/texturecraft/README.md) | 3D texture painting | [0.5.0](https://github.com/Labtoso/Artcraft/releases/tag/texturecraft-v0.5.0) | [Original](https://github.com/storytold/texturecraft) |
 | [VectorCraft](apps/vectorcraft/README.md) | Vector illustration | [0.27.0](https://github.com/Labtoso/Artcraft/releases/tag/vectorcraft-v0.27.0) | [Original](https://github.com/storytold/vectorcraft) |
-| [WordCraft](apps/wordcraft/README.md) | Word processing | [0.21.0](https://github.com/Labtoso/Artcraft/releases/tag/wordcraft-v0.21.0) | [Original](https://github.com/storytold/wordcraft) |
+| [WordCraft](apps/wordcraft/README.md) | Word processing | [0.22.0](https://github.com/Labtoso/Artcraft/releases/tag/wordcraft-v0.22.0) | [Original](https://github.com/storytold/wordcraft) |
 <!-- apps:end -->
 
 Every app has its own folder under [`apps/`](apps/) with a description, the current version, downloads and any extra rules.
